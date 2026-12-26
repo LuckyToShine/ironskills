@@ -1,0 +1,31 @@
+{
+  "skill": "ffprobe-audit",
+  "cases": [
+    {"id":1,"prompt":"Is this clip constant frame rate? ~/clips/interview.mp4","should_trigger":true},
+    {"id":2,"prompt":"Convert interview.mov to H.264 mp4 at 30 fps.","should_trigger":false},
+    {"id":3,"prompt":"Use ffprobe to tell me the codec, resolution and audio sample rate of final_v3.mov.","should_trigger":true},
+    {"id":4,"prompt":"Trim the first 12 seconds off clip.mp4 without losing quality.","should_trigger":false},
+    {"id":5,"prompt":"Audio drifts out of sync in my editor after about ten minutes. The footage is a phone recording. Check whether the file is the problem before I convert anything.","should_trigger":true},
+    {"id":6,"prompt":"This recording is variable frame rate, I already checked. Convert it to constant 60 fps.","should_trigger":false},
+    {"id":7,"prompt":"check every mp4 in ~/clips and list the ones that are not h264 with aac","should_trigger":true},
+    {"id":8,"prompt":"Extract the audio from talk.mp4 as a wav file.","should_trigger":false},
+    {"id":9,"prompt":"Dime si este video tiene fps variable: ~/Movies/entrevista.mkv","should_trigger":true},
+    {"id":10,"prompt":"Comprime este video para que pese menos de 25 MB y pueda mandarlo por correo.","should_trigger":false},
+    {"id":11,"prompt":"The upload got rejected with \"unsupported format\". They want H.264, yuv420p and 48 kHz stereo. Does export.mp4 meet that?","should_trigger":true},
+    {"id":12,"prompt":"Burn these subtitles into my video.","should_trigger":false},
+    {"id":13,"prompt":"does this file even have an audio track","should_trigger":true},
+    {"id":14,"prompt":"normalize the loudness of podcast.mp3 to -16 LUFS","should_trigger":false},
+    {"id":15,"prompt":"Compare r_frame_rate and avg_frame_rate for these three files and explain what a mismatch means.","should_trigger":true},
+    {"id":16,"prompt":"What's the best codec for archiving family videos, AV1 or HEVC?","should_trigger":false},
+    {"id":17,"prompt":"I have 60 clips from two cameras that need to be concatenated with stream copy later. Verify that they all share the same codec, frame rate, time base and audio layout, and report any odd ones out. It should be quick, don't re-encode anything.","should_trigger":true},
+    {"id":18,"prompt":"Join these four mp4 files into one, they all came from the same camera and I know the settings match.","should_trigger":false},
+    {"id":19,"prompt":"Necesito saber si el audio de toma2.mp4 es mono o estéreo y a cuántos Hz está, sin tocar el archivo.","should_trigger":true},
+    {"id":20,"prompt":"Transcribe the audio of lecture.mp4 and give me a text file with timestamps.","should_trigger":false},
+    {"id":21,"prompt":"Trim talk.mp4 from 00:01:30 to 00:02:10 with ffmpeg and keep the original codec.","should_trigger":false},
+    {"id":22,"prompt":"Measure the integrated loudness and true peak of master.wav.","should_trigger":false},
+    {"id":23,"prompt":"Score this encode against the source with VMAF and tell me if the picture got worse.","should_trigger":false},
+    {"id":24,"prompt":"Download this YouTube video at 1080p60 in H.264.","should_trigger":false},
+    {"id":25,"prompt":"Write an ffmpeg command that changes a clip from 29.97 to 24 fps and resamples the audio to 48 kHz.","should_trigger":false},
+    {"id":26,"prompt":"Rota este video 90 grados y guárdalo con el mismo códec.","should_trigger":false}
+  ]
+}

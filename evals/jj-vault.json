@@ -1,0 +1,31 @@
+{
+  "skill": "jj-vault",
+  "cases": [
+    {"id":1,"prompt":"Set up jj in my Obsidian vault without breaking the existing git history.","should_trigger":true},
+    {"id":2,"prompt":"Write a note in my Obsidian vault summarizing today's meeting about the budget.","should_trigger":false},
+    {"id":3,"prompt":"I use Jujutsu for my notes vault and the workspace layout file shows up in every change. How do I stop tracking it?","should_trigger":true},
+    {"id":4,"prompt":"Rebase my feature branch onto main in this TypeScript repo and fix the conflicts with git.","should_trigger":false},
+    {"id":5,"prompt":"jj says there's a conflict in Daily/2026-03-14.md after I pulled from my laptop. Help me resolve it without losing either version of the note.","should_trigger":true},
+    {"id":6,"prompt":"Use jj to split this change in my Rust project into a refactor and a bug fix.","should_trigger":false},
+    {"id":7,"prompt":"undo the last jj operation in my vault, I squashed the wrong notes together","should_trigger":true},
+    {"id":8,"prompt":"Which Obsidian plugin is best for spaced repetition?","should_trigger":false},
+    {"id":9,"prompt":"Snapshot my vault before I let a plugin rename 400 files, and tell me exactly how to roll back. The repo has a .jj folder.","should_trigger":true},
+    {"id":10,"prompt":"Find every orphan note in my vault and suggest links for them.","should_trigger":false},
+    {"id":11,"prompt":"Tengo mi bóveda de Obsidian con jj y quiero subir los cambios de hoy al remoto sin pisar lo que edité en el móvil.","should_trigger":true},
+    {"id":12,"prompt":"Crea una plantilla de nota diaria para Obsidian con tareas y hábitos.","should_trigger":false},
+    {"id":13,"prompt":"My notes folder is a colocated jj and git repo. The Obsidian Git plugin keeps committing behind my back and now I have divergent changes. What's the safe way out?","should_trigger":true},
+    {"id":14,"prompt":"what's the difference between jj and git? just curious, thinking about it for work","should_trigger":false},
+    {"id":15,"prompt":"Split today's working copy change in the vault into one for the meeting notes and one for the reading notes, using jj.","should_trigger":true},
+    {"id":16,"prompt":"Write a Dataview query that lists notes modified in the last seven days.","should_trigger":false},
+    {"id":17,"prompt":"I deleted a folder of notes yesterday and only noticed now. The vault is under jujutsu, can we get it back?","should_trigger":true},
+    {"id":18,"prompt":"Undo my last git commit in the API repo but keep the changes staged.","should_trigger":false},
+    {"id":19,"prompt":"¿Cómo describo y cierro el cambio actual de mi vault con jj antes de reorganizar las carpetas?","should_trigger":true},
+    {"id":20,"prompt":"Set up Obsidian Sync between my iPad and my laptop and tell me what it costs.","should_trigger":false},
+    {"id":21,"prompt":"Do an interactive git rebase to squash my last three commits before I open the PR.","should_trigger":false},
+    {"id":22,"prompt":"My Obsidian vault is a plain git repo. Commit today's notes and push them.","should_trigger":false},
+    {"id":23,"prompt":"Resolve the jj conflict in src/main.rs after I rebased onto trunk.","should_trigger":false},
+    {"id":24,"prompt":"Restore an older version of a note from Obsidian Sync's version history.","should_trigger":false},
+    {"id":25,"prompt":"Merge my two notes about sourdough into one and fix the backlinks.","should_trigger":false},
+    {"id":26,"prompt":"Mi bóveda se sincroniza con Syncthing y aparecen archivos sync-conflict. ¿Cómo configuro Syncthing para evitarlos?","should_trigger":false}
+  ]
+}

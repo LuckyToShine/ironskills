@@ -1,0 +1,31 @@
+{
+  "skill": "skill-budget",
+  "cases": [
+    {"id":1,"prompt":"This SKILL.md is 400 lines long. Cut it down without losing any rules.","should_trigger":true},
+    {"id":2,"prompt":"Shorten this README, it's far too long for a small library.","should_trigger":false},
+    {"id":3,"prompt":"Write a skill for reviewing Terraform plans, and keep it as small as possible because it loads into context every time.","should_trigger":true},
+    {"id":4,"prompt":"Install the pdf skill from this repo into ~/.claude/skills.","should_trigger":false},
+    {"id":5,"prompt":"How many tokens does my skill cost when it triggers, and which sections could go?","should_trigger":true},
+    {"id":6,"prompt":"How do I lower the max_tokens setting in my API call?","should_trigger":false},
+    {"id":7,"prompt":"my skill description is vague and it fires on everything. tighten it","should_trigger":true},
+    {"id":8,"prompt":"Trim my CLAUDE.md, it has a lot of old project notes in it.","should_trigger":false},
+    {"id":9,"prompt":"Tengo una skill que gasta demasiado contexto. ¿Me ayudas a recortarla?","should_trigger":true},
+    {"id":10,"prompt":"Which of my installed skills would handle a spreadsheet?","should_trigger":false},
+    {"id":11,"prompt":"Should these API tables live in SKILL.md or in a reference file that gets read on demand?","should_trigger":true},
+    {"id":12,"prompt":"Resume este artículo en 200 palabras.","should_trigger":false},
+    {"id":13,"prompt":"Draft the frontmatter and body for a new agent skill that formats changelogs. Keep the body under 100 lines.","should_trigger":true},
+    {"id":14,"prompt":"Write a system prompt for a customer support chatbot.","should_trigger":false},
+    {"id":15,"prompt":"I've got 30 skills installed and their descriptions alone eat a big slice of the context window. Go through them and propose shorter ones that still trigger on the right requests.","should_trigger":true},
+    {"id":16,"prompt":"My API bill doubled this month. Break down token usage by model from this CSV.","should_trigger":false},
+    {"id":17,"prompt":"Review this skill file for filler: explanations the model already knows, repeated rules, examples that don't add anything.","should_trigger":true},
+    {"id":18,"prompt":"Write a slash command that runs the linter and shows only the errors.","should_trigger":false},
+    {"id":19,"prompt":"Escribe una skill corta para revisar commits, con una descripción que diga cuándo usarla y cuándo no.","should_trigger":true},
+    {"id":20,"prompt":"Count the tokens in this transcript so I know whether it fits in one request.","should_trigger":false},
+    {"id":21,"prompt":"Run the evals for my pdf skill and report how often it triggers.","should_trigger":false},
+    {"id":22,"prompt":"Compress my memory file so it uses fewer tokens each session.","should_trigger":false},
+    {"id":23,"prompt":"Improve this one-off prompt for summarizing a contract, and keep it under 200 tokens.","should_trigger":false},
+    {"id":24,"prompt":"What skills should I put on my resume for a data analyst job?","should_trigger":false},
+    {"id":25,"prompt":"Plan a monthly budget for the online courses I'm taking to learn new skills.","should_trigger":false},
+    {"id":26,"prompt":"Elimina de ~/.claude/skills las skills que ya no uso.","should_trigger":false}
+  ]
+}

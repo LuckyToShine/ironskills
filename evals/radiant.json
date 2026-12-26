@@ -1,0 +1,25 @@
+{
+  "skill": "radiant",
+  "cases": [
+    {"id":1,"prompt":"@radiant make me a prompt for a 20 second V1 vs Gabriel parry edit, music is ./assets/audio/track.mp3","should_trigger":true},
+    {"id":2,"prompt":"Trim gabriel_fight.mp4 to the last 15 seconds and add a B&W impact frame on the parry.","should_trigger":false},
+    {"id":3,"prompt":"/radiant swarm this: three rooms, one GLB per room, cuts on every kick","should_trigger":true},
+    {"id":4,"prompt":"How do I beat Minos Prime in ULTRAKILL on Violent difficulty?","should_trigger":false},
+    {"id":5,"prompt":"Write a prompt I can paste into Claude Code for an ULTRAKILL coin ricochet edit with hyperbloom transitions.","should_trigger":true},
+    {"id":6,"prompt":"Write a prompt that makes ChatGPT summarize legal contracts.","should_trigger":false},
+    {"id":7,"prompt":"Here's the draft render summary from my HyperFrames edit. The third impact frame is late by two frames. Give me the revision prompt and keep the audio mix untouched.","should_trigger":true},
+    {"id":8,"prompt":"Write a Midjourney prompt for a neon city poster.","should_trigger":false},
+    {"id":9,"prompt":"I need two prompts for my ULTRAKILL edit: one for agy to pull the Minos Prime model out of ~/ULTRAKILL, and one for Claude Code to animate it.","should_trigger":true},
+    {"id":10,"prompt":"What does the Radiant modifier do to enemies in ULTRAKILL?","should_trigger":false},
+    {"id":11,"prompt":"fix this prompt, it lets Claude Code start the 60 fps render on my HyperFrames edit before I approve the draft","should_trigger":true},
+    {"id":12,"prompt":"Render the HyperFrames project in this folder to MP4 at 60 fps.","should_trigger":false},
+    {"id":13,"prompt":"Hazme un prompt para Claude Code: un edit de ULTRAKILL para TikTok con cortes al beat y mi marca de agua.","should_trigger":true},
+    {"id":14,"prompt":"Fix the GSAP timeline bug in index.html, the title tween starts one second late.","should_trigger":false},
+    {"id":15,"prompt":"Expand my HyperFrames video prompt so it covers halftone text, block flashes and the B&W impact frames.","should_trigger":true},
+    {"id":16,"prompt":"¿Cuál es la mejor arma de ULTRAKILL para conseguir rango P en la capa Violence?","should_trigger":false},
+    {"id":17,"prompt":"Interview me first, then write the prompt for my next Radiant boss edit in HyperFrames.","should_trigger":true},
+    {"id":18,"prompt":"Improve the system prompt for my customer support bot so it stops apologizing.","should_trigger":false},
+    {"id":19,"prompt":"Necesito el siguiente prompt para corregir el texto y las transiciones del borrador de mi video en HyperFrames.","should_trigger":true},
+    {"id":20,"prompt":"Explain how radiant heat floors work and what they cost to install.","should_trigger":false}
+  ]
+}

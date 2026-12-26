@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/lint-skills.mjs
+      - run: node --test scripts/lint-skills.test.mjs
+      - name: Package skills
+        run: |
+          mkdir -p dist
+          cd skills
+          for file in */SKILL.md; do
+            name="${file%/SKILL.md}"
+            zip -rDX "../dist/$name.skill" "$name" -x \
+              '*/.*' '*/evals/*' '*/test/*' '*/tests/*' '*.test.*' \
+              '*/node_modules/*' '*/__pycache__/*' '*.pyc'
+          done
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.skill --generate-notes --verify-tag

@@ -1,0 +1,31 @@
+{
+  "skill": "termsh-sync",
+  "cases": [
+    {"id":1,"prompt":"I rebuilt my NixOS box and added two skill repos to home.nix. How do I get them onto the phone with termsh?","should_trigger":true},
+    {"id":2,"prompt":"Write me a new skill that reviews SQL migrations and put it in ~/.claude/skills.","should_trigger":false},
+    {"id":3,"prompt":"termsh paste finished but one of the skills from my manifest never showed up in ~/.claude/skills. Can you work out why?","should_trigger":true},
+    {"id":4,"prompt":"nixos-rebuild switch fails with an infinite recursion error in home.nix, can you find the cause?","should_trigger":false},
+    {"id":5,"prompt":"check whether the skills on this phone match skills.txt","should_trigger":true},
+    {"id":6,"prompt":"Run termux-clip.sh with --api-only so I can cut videos on my phone.","should_trigger":false},
+    {"id":7,"prompt":"The PC declares nine skill repos and Termux seems to have fewer. Compare the two and tell me what's missing before changing anything.","should_trigger":true},
+    {"id":8,"prompt":"Sync my photos folder from the PC to Termux with rsync over ssh.","should_trigger":false},
+    {"id":9,"prompt":"termsh copy says \"No changes to sync.\" but I definitely edited the skills.txt block in home.nix","should_trigger":true},
+    {"id":10,"prompt":"install ripgrep and nodejs in termux","should_trigger":false},
+    {"id":11,"prompt":"Sincroniza las skills de mi PC con NixOS al teléfono, pero primero dime qué se va a sobrescribir.","should_trigger":true},
+    {"id":12,"prompt":"Is there a public skill for reviewing pull requests? Search for one and show me the options.","should_trigger":false},
+    {"id":13,"prompt":"I hand edited a skill in ~/.agents/skills on Termux. Will the next sync from my PC wipe it out?","should_trigger":true},
+    {"id":14,"prompt":"Quiero pasar mis dotfiles de NixOS a Termux, sobre todo la config de zsh y neovim.","should_trigger":false},
+    {"id":15,"prompt":"add https://github.com/vercel-labs/skills to the manifest line format termsh expects, all skills under skills/","should_trigger":true},
+    {"id":16,"prompt":"My SKILL.md description is too long, trim it to under 1024 characters.","should_trigger":false},
+    {"id":17,"prompt":"¿Por qué termsh paste me da \"Manifest not found\"? Ya cloné el repo en ~/termsh.","should_trigger":true},
+    {"id":18,"prompt":"Set up Syncthing between my NixOS desktop and my Android phone.","should_trigger":false},
+    {"id":19,"prompt":"Some of the skill folders that came over from the nix store are read only on my phone and the update chokes on them. Also I'm not sure ~/.claude/skills and ~/.gemini/config/skills have the same set. Audit both and get them back in line with what the PC declares.","should_trigger":true},
+    {"id":20,"prompt":"Explain how home.file works in home-manager. I want to generate a config file for kitty.","should_trigger":false},
+    {"id":21,"prompt":"Install only the frontend-design skill from this GitHub repo into ~/.claude/skills on my phone.","should_trigger":false},
+    {"id":22,"prompt":"The whisper.cpp build in termux-clip.sh fails on my phone with a clang error. Fix it.","should_trigger":false},
+    {"id":23,"prompt":"My own deploy.sh gives a bad interpreter error in Termux. What should the shebang be?","should_trigger":false},
+    {"id":24,"prompt":"Write a manifest.json for my Chrome extension.","should_trigger":false},
+    {"id":25,"prompt":"Copy text from the Termux terminal and paste it into another Android app.","should_trigger":false},
+    {"id":26,"prompt":"Añade ripgrep y fd a home.packages en mi home.nix y reconstruye el sistema.","should_trigger":false}
+  ]
+}

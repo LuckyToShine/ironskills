@@ -1,0 +1,31 @@
+{
+  "skill": "gh-repo-hygiene",
+  "cases": [
+    {"id":1,"prompt":"Check which of my public GitHub repos are missing a license.","should_trigger":true},
+    {"id":2,"prompt":"Review the open pull request on my repo and leave comments.","should_trigger":false},
+    {"id":3,"prompt":"Audit descriptions and topics across all my repos with the API, no cloning.","should_trigger":true},
+    {"id":4,"prompt":"Write a GitHub Actions workflow that runs pytest on every push.","should_trigger":false},
+    {"id":5,"prompt":"I'm sending my GitHub profile to a recruiter next week. Which repos look unfinished, for example with no description or no topics?","should_trigger":true},
+    {"id":6,"prompt":"Clone my termsh repo and refactor the paste command.","should_trigger":false},
+    {"id":7,"prompt":"any of my repos have workflows that are disabled or failing?","should_trigger":true},
+    {"id":8,"prompt":"My CI job fails with exit code 137, help me debug the test step.","should_trigger":false},
+    {"id":9,"prompt":"Revisa mis repositorios de GitHub y dime cuáles no tienen licencia ni descripción.","should_trigger":true},
+    {"id":10,"prompt":"Which license should I pick for a library if I want companies to be able to use it?","should_trigger":false},
+    {"id":11,"prompt":"Do the workflows in my repos use outdated action versions or overly broad permissions? Read them through gh api, I'm on mobile data.","should_trigger":true},
+    {"id":12,"prompt":"Create a new private repo called recipes and push this folder to it.","should_trigger":false},
+    {"id":13,"prompt":"Suggest topics for LuckyToShine/termsh based on its README, then show me the command before you apply anything.","should_trigger":true},
+    {"id":14,"prompt":"Clean up the merged branches in my local checkout.","should_trigger":false},
+    {"id":15,"prompt":"GitHub shows \"Other\" as the license on one of my repos even though I added MIT. Find out why without cloning it.","should_trigger":true},
+    {"id":16,"prompt":"Escribe un README para este proyecto, explicando cómo se instala.","should_trigger":false},
+    {"id":17,"prompt":"Give me a table of my repos with license, topics, description and last workflow run. Skip forks and archived ones.","should_trigger":true},
+    {"id":18,"prompt":"triage the open issues in my repo and label the bugs","should_trigger":false},
+    {"id":19,"prompt":"Ponle temas y descripción a los repos que no los tengan, pero enséñame la lista antes de cambiar nada.","should_trigger":true},
+    {"id":20,"prompt":"Search GitHub for popular repos with the topic termux.","should_trigger":false},
+    {"id":21,"prompt":"Add an MIT LICENSE file to this local folder and commit it.","should_trigger":false},
+    {"id":22,"prompt":"Scan my repo's git history for leaked API keys.","should_trigger":false},
+    {"id":23,"prompt":"Draft release notes for v2.1.0 and publish the GitHub release.","should_trigger":false},
+    {"id":24,"prompt":"Rerun the failed Actions job on my last push and explain the stack trace.","should_trigger":false},
+    {"id":25,"prompt":"Review the permissions check in this pull request's auth middleware.","should_trigger":false},
+    {"id":26,"prompt":"Cierra los issues de mi repositorio que lleven más de un año sin actividad.","should_trigger":false}
+  ]
+}
