@@ -1,6 +1,7 @@
 ---
 name: pixl
-description: Design and review low-resolution pixel art (320x180, 480x270, 640x360) with Sabotage-style lighting, clear value separation, simple silhouettes, and practical surface detail. Use when designing, critiquing, remastering, or coding pixel art scenes, sprites, tilesets, hub art, UI, or pixel-art prompts for games like THORN, or when the user invokes /pixl or @pixl.
+description: "Design and review low-resolution pixel art (320x180, 480x270, 640x360) with Sabotage-style lighting, clear value separation, simple silhouettes, and practical surface detail. Use when designing, critiquing, remastering, or coding pixel art scenes, sprites, tilesets, hub art, UI, or pixel-art prompts for games like THORN, or when the user invokes /pixl or @pixl. Do not use for high-resolution illustration, photo editing, vector logos, or web UI styling."
+license: MIT
 ---
 # Pixl
 

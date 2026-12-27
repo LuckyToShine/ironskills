@@ -1,0 +1,25 @@
+{
+  "skill": "thorn",
+  "cases": [
+    {"id":1,"prompt":"In THORN, move the CRT 10 px to the right in the hub and fix its hitbox.","should_trigger":true},
+    {"id":2,"prompt":"Write a macroquad example that draws a bouncing ball.","should_trigger":false},
+    {"id":3,"prompt":"Write a new logbook page for Yeti that fits the Singing Berg canon.","should_trigger":true},
+    {"id":4,"prompt":"What does the Thurisaz rune mean in the Elder Futhark?","should_trigger":false},
+    {"id":5,"prompt":"/thorn what happens in the Dive cutscene right now?","should_trigger":true},
+    {"id":6,"prompt":"How do icebergs form and why do they flip?","should_trigger":false},
+    {"id":7,"prompt":"Add an eighth bell to the ice arch in hub_art.rs.","should_trigger":true},
+    {"id":8,"prompt":"Make Anki flashcards about the French Revolution.","should_trigger":false},
+    {"id":9,"prompt":"¿Cuánta Energy recupera una respuesta correcta en THORN?","should_trigger":true},
+    {"id":10,"prompt":"¿Cómo podo un rosal con muchas espinas?","should_trigger":false},
+    {"id":11,"prompt":"Convert this sprite sheet into Rust pixel art for þorn.","should_trigger":true},
+    {"id":12,"prompt":"Design a hub area for my ScourgeBringer fan wiki.","should_trigger":false},
+    {"id":13,"prompt":"Which hub tests break if I change the spires?","should_trigger":true},
+    {"id":14,"prompt":"Explain how the yeti legend started in Nepal.","should_trigger":false},
+    {"id":15,"prompt":"Write an AI art prompt for the Tapestry under the waterline.","should_trigger":true},
+    {"id":16,"prompt":"Compile my Rust CLI to WebAssembly with wasm-pack.","should_trigger":false},
+    {"id":17,"prompt":"Escribe un diálogo de Yeti cuando oye a la cantante por primera vez.","should_trigger":true},
+    {"id":18,"prompt":"Resume la mitología nórdica de los gigantes de hielo.","should_trigger":false},
+    {"id":19,"prompt":"Cut the 0.7.0 release of THORN with its changelog section.","should_trigger":true},
+    {"id":20,"prompt":"Balance the stamina system in my Unity platformer.","should_trigger":false}
+  ]
+}

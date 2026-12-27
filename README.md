@@ -1,6 +1,6 @@
 # ironskills
 
-Six small skills for Claude Code and other agents that read `SKILL.md` files.
+Eight small skills for Claude Code and other agents that read `SKILL.md` files.
 
 | Skill | Use it for |
 | --- | --- |
@@ -10,6 +10,8 @@ Six small skills for Claude Code and other agents that read `SKILL.md` files.
 | [gh-repo-hygiene](skills/gh-repo-hygiene/SKILL.md) | Checking licenses, topics, descriptions and workflows on GitHub repos through the API |
 | [skill-budget](skills/skill-budget/SKILL.md) | Writing `SKILL.md` files that use few tokens |
 | [radiant](skills/radiant/SKILL.md) | Writing XML prompts for Claude Code and `agy` for ULTRAKILL video edits built with HyperFrames |
+| [pixl](skills/pixl/SKILL.md) | Designing and reviewing low-resolution pixel art |
+| [thorn](skills/thorn/SKILL.md) | Working on THORN, a study platformer written in Rust |
 
 ## Install
 
@@ -20,13 +22,13 @@ mkdir -p ~/.claude/skills
 cp -R skills/ffprobe-audit ~/.claude/skills/
 ```
 
-Once this repo is on GitHub as `LuckyToShine/ironskills`, the `skills` CLI can install from it:
+The `skills` CLI can install from GitHub:
 
 ```bash
 npx skills add LuckyToShine/ironskills --skill ffprobe-audit
 ```
 
-Each tagged release will also carry `.skill` files. A `.skill` file is a zip with the skill folder inside:
+The [latest release](https://github.com/LuckyToShine/ironskills/releases/latest) has a `.skill` file for each skill. A `.skill` file is a zip with the skill folder inside:
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -72,14 +74,7 @@ This repo has no eval runner and publishes no trigger rates. The linter only che
 
 ## Release
 
-Push a tag that starts with `v`:
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-The release workflow runs the linter and its tests, zips each skill into `<name>.skill`, and attaches the files to a GitHub release.
+Every push to `main` runs the release workflow. It runs the linter and its tests, zips each skill into `<name>.skill` without any `README.md`, and replaces the `latest` release. If linting fails, the previous release stays up.
 
 ## License
 

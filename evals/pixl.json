@@ -1,0 +1,25 @@
+{
+  "skill": "pixl",
+  "cases": [
+    {"id":1,"prompt":"/pixl review this 480x270 hub scene, the floor feels too busy.","should_trigger":true},
+    {"id":2,"prompt":"Design a vector logo for my coffee shop.","should_trigger":false},
+    {"id":3,"prompt":"Design a 16x16 tileset for a flooded temple.","should_trigger":true},
+    {"id":4,"prompt":"Remove the background from this product photo.","should_trigger":false},
+    {"id":5,"prompt":"Pick a palette and lighting mood for a pixel art harbor at night.","should_trigger":true},
+    {"id":6,"prompt":"Why does my monitor have a dead pixel?","should_trigger":false},
+    {"id":7,"prompt":"Write an image prompt for a 320x180 pixel art cliff village.","should_trigger":true},
+    {"id":8,"prompt":"Improve the spacing and typography on my landing page.","should_trigger":false},
+    {"id":9,"prompt":"My sprite disappears against the background. How do I fix the pixel art?","should_trigger":true},
+    {"id":10,"prompt":"Paint a photorealistic 4K mountain landscape.","should_trigger":false},
+    {"id":11,"prompt":"Remasteriza esta escena de pixel art con mejor iluminación.","should_trigger":true},
+    {"id":12,"prompt":"¿Cuántos megapíxeles tiene la cámara del Pixel 10?","should_trigger":false},
+    {"id":13,"prompt":"Code a pixel art waterfall in Rust with a PixelCanvas buffer.","should_trigger":true},
+    {"id":14,"prompt":"Add a tracking pixel to my newsletter.","should_trigger":false},
+    {"id":15,"prompt":"@pixl make the health bar match my retro game's world.","should_trigger":true},
+    {"id":16,"prompt":"Upscale this video from 720p to 1080p with ffmpeg.","should_trigger":false},
+    {"id":17,"prompt":"Haz un sprite de 32x32 de un faro con sombras frías.","should_trigger":true},
+    {"id":18,"prompt":"Crea una paleta de colores para mi presentación de ventas.","should_trigger":false},
+    {"id":19,"prompt":"Critique the dithering in my pixel art sky.","should_trigger":true},
+    {"id":20,"prompt":"Fix the physics bug that lets my platformer player fall through floors.","should_trigger":false}
+  ]
+}

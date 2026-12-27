@@ -244,3 +244,17 @@ Don't delete them.
 - Conventional Commits style (`feat(hub): …`, `fix: …`).
 - `instructions.md` in the repo is a beginner's guide for the author. Keep it
   accurate if constants move.
+
+## Hub test and audio gotchas
+
+- **The hub tests encode the Berg:** `palette_is_icy_with_warm_accents`,
+  `berg_layer_is_ice_and_outline_only`, `thorn_rune_glows_beside_the_portal`,
+  `every_bell_hangs_from_ice_or_rigging`,
+  `primary_bells_are_sorted_and_each_reachable_by_slash`,
+  `shelf_props_are_ice_stone_and_warm_accents`, `spires_freeze_onto_the_berg`,
+  `tapestry_braid_runs_inside_the_hull`. Rewrite them when the art changes on
+  purpose; don't delete them.
+- **Audio memory on desktop:** quad-snd keeps every sound decoded as f32
+  stereo (74 MiB for the run track). The singer's song (8:45) would cost
+  about 185 MiB, so it streams from an `<audio>` element in
+  `web/bridge.js` on web only, and desktop skips it.
