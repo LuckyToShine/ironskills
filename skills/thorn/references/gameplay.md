@@ -1,6 +1,6 @@
 # Gameplay: what is built
 
-Released: v0.6.11. On `main` but not released: marked "(unreleased)" below.
+Released: v0.7.0.
 
 All numbers are from the source. Units: 1 tile = 1 m = 16 px. The world is
 y-up (row 0 is the floor).
@@ -9,13 +9,13 @@ y-up (row 0 is the floor).
 
 `Title` → (PLAY) → `Intro` → `Tutorial`, if the intro is set to play, else
 `Modes` (the hub) → `Climb` → `Results` → (after a Summit top, the **Dive**
-button) `Dive` → the descent, a `Climb` on `Game::descent` (unreleased) →
+button) `Dive` → the descent, a `Climb` on `Game::descent` (0.7.0) →
 `Weave` (walk to her braid; hold down to draw at the bell and stay, hold up
 to draw along the braid and pull free; an ending plays) → hub. From the hub's
 CRT: `Log`; from the wall: `Records`. The Log also opens `Dive` once all 8
-pages are thawed (unreleased).
+pages are thawed (0.7.0).
 `Intro` is 7 dialogue lines over 37 s with pixel art (`src/intro_art.rs`) and, on web, the singer's song; skippable after 1 s.
-Also reachable: `Decks` → `Loaded`, `Settings`, `Roster` (unreleased; it was
+Also reachable: `Decks` → `Loaded`, `Settings`, `Roster` (0.7.0; it was
 `Lineup`, Team Setup, in v0.6.11).
 
 **Title screen:** starts in a "PRESS ANY BUTTON" state, then shows a menu
@@ -56,7 +56,7 @@ The physics runs at a fixed 60 Hz. The hitbox is 0.75 × 1.375 tiles.
   there strikes it once per run and opens the quiz as an offer
   (`QuizPanel::open_offer`): only Box 1 cards (normal picks if none), and
   each right answer pays its gain twice.
-- HUD (unreleased layout): one bar along the top with the height, the best and
+- HUD (0.7.0 layout): one bar along the top with the height, the best and
   the Current on the left and the clock on the right. It ends before the quiz
   button. Narrow screens drop the Current. The Energy gauge sits under the
   bar's left end. It blinks under 20% and shows "OUT OF ENERGY!" at 0.
@@ -82,7 +82,7 @@ The physics runs at a fixed 60 Hz. The hitbox is 0.75 × 1.375 tiles.
   pair up to 300 m on 1000 seeds. Any change to physics or the tower must keep
   this passing.
 
-## The descent (unreleased, `Tower::descent`, `Game::descent`)
+## The descent (0.7.0, `Tower::descent`, `Game::descent`)
 
 - Starts after the Dive's cutscene on the current deck (`App::start_descent`),
   or skips straight to the Weave if no deck is loaded.
@@ -131,11 +131,17 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
 - **Explanations (0.6.1):** `E:` lines in `.txt` (`<explanation>` in `.xml`, an
   optional column in `.csv`/`.tsv`). On a wrong answer, the Explanation
   button or `E` shows it (pausing the feedback timer), or "No Explanation."
-  for 2 s.
+  for 2 s. Unreleased: the panel picks the largest font that shows the whole
+  explanation; only the smallest font may cut it. After an answer the title
+  row shows `BOX n/5`.
+- **Mastery (unreleased):** `quiz::mastery(&boxes)` = Σ(box − 1) / (4 × cards)
+  in whole percent, plus the share in Box 5. Ten segments beside each deck on
+  Decks and Loaded: gold for Box 5, frost for the rest. Derived, never saved.
 - A missed card shows "Slipped under"; a right answer to a Box 1 card shows
   "Recalled! +energy" (others "Correct! +energy"). Results is a green CRT
   printout (CURRENT, MODE, HEIGHT, TIME, BEST, CARDS, then "NEW BEST.
-  RECORDED." or "LOGGED.") and lists missed cards under "SLIPPED UNDER:".
+  RECORDED." or "LOGGED.") and lists missed cards under "SLIPPED UNDER:"
+  (unreleased: `> prompt`, `= answer` with `BOX n/5`, then `E:` where it fits).
 - Built-in examples: *Biology Basics* (txt), *World Capitals* (xml),
   *spanish.tsv*.
 
@@ -153,7 +159,7 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
 - The old Team lineup is a separate key, `thorn_lineup`. `main` no longer
   shows it, but still loads it, raises its levels and slots with study
   points, and writes it back.
-- **The Weave's mark (unreleased):** save key `mark`, one byte. Bit 1
+- **The Weave's mark (0.7.0):** save key `mark`, one byte. Bit 1
   (`MARK_STAYED`): she stayed at least once, so her hair is brown. Bit 2
   (`MARK_PULLED`): she pulled free at least once, so the rime faces have
   slate horns. `Save::remember_weave` adds bits and never clears one. A
@@ -167,7 +173,7 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
   found, else 1 + thaw steps). Page k sits on the left end of the checkpoint
   ledge of band k (40 to 320 m); standing there files it. A Recalled card
   (Box 1 answered right) thaws 6 letters of the first page with frost. Read
-  them in the Log (E at the CRT). `Save::all_pages_thawed` (unreleased) opens the
+  them in the Log (E at the CRT). `Save::all_pages_thawed` (0.7.0) opens the
   Dive from the Log: `CURRENT -60` prints under the pages, and following it
   dives.
 - **Run log (0.6.5):** save key `runs`, the last 12 preformatted lines
@@ -181,17 +187,18 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
 One fixed room. The steps are Move → DoubleJump → EnergyDrain → StudyRefill →
 Checkpoint → Complete. It uses the real physics, Energy, and quiz panel, with
 its own small deck ("THORN Introduction"), and never touches the player's
-saves. You can replay it from Settings.
+saves. You can replay it from Settings. Unreleased: it is drawn with the
+climb's own functions in `game.rs`, and Skip sits right of the Energy gauge.
 
 ## Character
 
 **Yeti** is the only character (`src/yeti.rs`): purple robe, red boots, frost
-hair (brown after the first stay, unreleased), slate-stone horns and bow. 12-frame run with flowing hair, tucked jump
+hair (brown after the first stay, 0.7.0), slate-stone horns and bow. 12-frame run with flowing hair, tucked jump
 and fall poses; she walks when out of Energy. The Character screen, the `C` key and the
 drone were removed in 0.6.0; saves that picked another character load as
 Yeti. Her lore is in `lore.md` §2 and §2A.
 
-## Roster (unreleased, `Screen::Roster`)
+## Roster (0.7.0, `Screen::Roster`)
 
 Ten portraits (24×32, `tower_art::build_roster_portrait_pixels`) of the
 climbers frozen in the tower, labelled `No. 1` to `No. 10`. Each has 5 frost
@@ -199,9 +206,11 @@ stages, 0 frozen over to 4 clear. `lineup::portrait_stage(points, k)` gives
 climber `k` one stage per `5 × (k + 1)` study points, so the first is clear at
 20 points and the last at 200. Points can fall when cards are missed, so a
 portrait can frost over again. Cosmetic only. Opened from the title menu,
-bell 6 and the hub bar.
+bell 6 (v0.7.0 also: the hub bar, gone on `main`). Unreleased: each climber is a card with one line of
+`lineup::FIELD_RECORDS` beside the portrait; `field_record(points, k)` thaws
+its letters by the same stage. One column on phones, two from 640 px.
 
-## Team Setup (`src/lineup.rs`, in v0.6.11; the screen is gone on `main`)
+## Team Setup (`src/lineup.rs`, in v0.6.11; the screen is gone since 0.7.0)
 
 The data model and its tests are still in `src/lineup.rs`. Modelled on *The Battle Cats*' team setup: 10 roster units, each with 3 forms
 (Base / Evolved / Alt); a 2×5 formation grid; 19 preset slots (3 unlocked at
@@ -210,7 +219,7 @@ and foundation loadout. Unit levels and unlocked slots come from **study
 points** = Σ(Leitner box − 1) over all decks (level bonus = points/3, slot
 bonus = points/10). **No game mode uses the team yet.**
 
-## Hub controls (Modes screen, today)
+## Hub controls (Modes screen, on `main`; v0.7.0 still has a bottom button bar)
 
 | Input | Effect |
 |---|---|
@@ -218,13 +227,14 @@ bonus = points/10). **No game mode uses the team yet.**
 | Touch pads | Left, right, jump (the same pads as the climb) |
 | J / L | Move the focus to the previous / next bell in screen order (wraps; never strikes) |
 | K | Strike the focused bell |
-| Space / W / ↑ | Jump; W, ↑, or the jump button at the portal **starts the run** |
+| Space / W / ↑ / jump pad | Jump; under the Rift she leaps into it and that **starts the run** |
 | E / Enter | Use the nearby station: altar → Decks; portal → start; achievement wall → Records; CRT (right of hub x 330) → Log; elsewhere → strike the selected bell |
+| C at the altar | Chart a Current (seed): a panel at the top with the field, OK and Random tower; Esc or Back closes it |
+| Tap a prompt chip | Same as E at that station (DECKS, JUMP IN, RECORDS, LOG); the altar's second chip charts a Current and shows the charted one |
 | Click a mode bell | Strike it; clicking the Decks (5) or Roster (6) bell opens that screen right away |
 | Click a rigging bell | Ring its own pitch |
-| Click the portal, altar, wall or CRT | Same as interacting with them |
-| Esc or the top-left button | Back to Title |
-| Bottom bar | Random tower / Chart a Current (enter a seed); Back / Roster / Start |
+| Click the portal, altar, wall or CRT | Same as interacting with them, from anywhere (no leap at the portal) |
+| Esc or the top-left arrow chip | Back to Title |
 
 Striking a mode bell sets the mode. The top banner shows "Mode · Best ·
 Deck" and a one-line rule. Each bell plays one of 5 pentatonic chimes
@@ -234,4 +244,4 @@ Deck" and a one-line rule. Each bell plays one of 5 pentatonic chimes
 
 A/D or ←/→ to move. Space/W/↑ to jump (press again in the air to double jump;
 release early for a short hop). `Q` opens the quiz; Esc pauses (with Quit run).
-On phones: 1-bit touch pads along the bottom of the screen.
+On phones: ice touch pads along the bottom of the screen.

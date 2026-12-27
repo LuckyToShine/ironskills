@@ -1,15 +1,15 @@
 # Chiming Tree → Singing Berg: implementation map
 
-Slices 1 to 6 are **done and released** (v0.6.11). The rest of slice 3 (the
+Slices 1 to 6 are **done and released** (v0.6.11 and earlier). The rest of slice 3 (the
 descent, ending art, option C and the mark), the roster and a new hub drawing
-are **built on `main` but not released**. Work in thin slices: each slice
+are **released in v0.7.0**. Work in thin slices: each slice
 should build, pass the tests, and look right in the browser before the next
 one starts. The author's live plan is `~/obsidian/me/Thorn/plan.md`.
 
 ## Slice 1: reskin the hub (DONE, 0.5.0 to 0.6.0)
 
 - The ice palette (`ICE_*` constants), the glacial massif, the 7 primary bells
-  (on an ice arch until v0.6.11, on a crimson rope on `main`), 4 rigging ropes with 11 decorative bells, the carved þ
+  (on an ice arch until v0.6.11, on a crimson rope since 0.7.0), 4 rigging ropes with 11 decorative bells, the carved þ
   rune with the portal as its bowl, dark water with the submerged hull and
   the rune's reflection, the frosted ruin shelf, the aurora, ridges, pines and
   snow.
@@ -27,7 +27,7 @@ one starts. The author's live plan is `~/obsidian/me/Thorn/plan.md`.
 - `sound::Hum`: a synthesized 8 s loop, one semitone lower per spire, hub only.
 - No UI text explains any of it (Lore §3).
 
-## Slice 3: the Dive (CHOICE RELEASED, 0.6.2 to 0.6.10; THE REST BUILT, UNRELEASED)
+## Slice 3: the Dive (CHOICE RELEASED, 0.6.2 to 0.6.10; THE REST RELEASED, 0.7.0)
 
 Built: `Screen::Dive(f32)`, a 28 s cutscene (`DIVE_SECS`), offered as a
 **Dive** button on Results after a Summit top. The camera sinks
@@ -41,7 +41,7 @@ the braid and release to pull free: bad ending, §7A.4. `ending_line(good, e)`
 (staying has no lines), `ENDING_SECS = 26`, then the hub. Repeatable. Shared
 drawing: `draw_deep`, `draw_letterbox_caption`.
 
-On `main`, unreleased (details in `codebase.md`):
+Released in v0.7.0 (details in `codebase.md`):
 
 - The descent between the cutscene and the Weave (`plan.md` §6, reversed
   descent): `Tower::descent`, `Game::descent`, `App::start_descent`.

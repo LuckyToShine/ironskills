@@ -1,7 +1,7 @@
 # Codebase
 
-There is one Cargo crate, `thorn`. The last release is v0.6.11. This file
-describes `main` on 2026-12-26, which has newer unreleased work. Rust 2021, macroquad
+There is one Cargo crate, `thorn`. The last release is v0.7.0, which
+this file describes. Rust 2021, macroquad
 =0.4.16, quick-xml =0.42.0, nanoserde =0.2.1. Release builds use
 `opt-level = "s"` with LTO; the wasm is shrunk with `wasm-opt -Oz`.
 
@@ -9,7 +9,7 @@ describes `main` on 2026-12-26, which has newer unreleased work. Rust 2021, macr
 
 **Pure logic (`src/lib.rs`):** no macroquad, so it is tested natively.
 `physics`, `energy`, `falling`, `tower`, `modes`, `rng` (splitmix64), `save`,
-`lineup` (the old formation data plus `portrait_stage` for the roster),
+`lineup` (the old formation data plus `portrait_stage` and `field_record` for the roster),
 `logbook` (page texts, frost, thaw steps), `math`, `trail` (motion-blur
 ghosts), `web` (browser bridge calls), `quiz/` (`mod.rs` scheduler,
 `parse_txt.rs`, `parse_xml.rs`, `parse_csv.rs`), and `desktop` (native only).
@@ -27,6 +27,8 @@ see below).
 
 **Web:** `web/index.html` and `web/bridge.js` handle localStorage, the deck
 loader overlay, the HTML text field for typed answers, and touch detection.
+While the phone keyboard is open the canvas moves up; it is never resized
+(`interactive-widget=resizes-visual`).
 `thorn.wasm`, `gl.js`, and `audio.js` are build outputs; never edit them.
 `tools/check_imports.py` fails the build if the wasm imports a JS function
 that no JS file defines.
@@ -157,6 +159,12 @@ The file is `src/hub_art.rs`, but `art.rs` declares `#[path = "hub_art.rs"] pub 
   altar (138,184,40,32), wall (296,172,34,40), CRT (330,172,38,40). The CRT
   ticker (`App::crt_ticker`) draws one green line at (349,182).
   Prompt anchors: (158,184), (240,172), (312,166) wall, (349,166) CRT.
+  On `main` all of this lives in `Station::{near, at, anchor, screen}`, and
+  `station_chips` lays out the prompt chips (44 px targets with touch, never
+  in the pads' band). A press on a chip does not reach the world under it.
+- Hub jump (`main`): `ModesState::{jump, leap, fall}`; `jump` returns
+  `HubJump::{None, Hop, Rift}`. `RIFT_LEAP = 1.15` (a hop is 0.72). `fall`
+  keeps running while `warp` is set, easing her to x 0.50.
 - Mapping functions: `bell_mode(i)` (0 to 4 → Mode, 5 and 6 → None),
   `mode_bell_index(mode)`, `bell_label(i)` (short pill text and a full name), `bell_on_screen`
   (J/L focus order),
@@ -167,16 +175,17 @@ The file is `src/hub_art.rs`, but `art.rs` declares `#[path = "hub_art.rs"] pub 
   `spire_glint` (1 s frost band up the newest spire), `trail`, and `warp`
   (the Rift's diamond wipe before a run).
 - The HUD over the hub has: tally marks on the left ruin block
-  (`draw_tallies`, `TALLY_STONE = (173, 215, 61, 13)`, `TALLY_CAP = 50`), the climb's touch pads (`controls::Touch`:
-  left, right, jump; shown on touch devices), a banner inside `HEADER_SKY`, and the bottom seed
-  and control bar (lifted above the pads' band when they show). Esc/Back
-  returns to the title.
+  (`draw_tallies`, `TALLY_STONE = (173, 215, 61, 13)`, `TALLY_CAP = 50`), touch pads (`controls::Touch::draw`; the climb and tutorial draw the same zones as carved ice with `draw_carved`:
+  left, right, jump; shown on touch devices), a banner inside `HEADER_SKY`, the station's
+  prompt chips, and the Back chip (`hub_back_rect`). `seed_panel` (field, OK,
+  Random tower) hangs from the top only while typing. Nothing else sits over
+  the water. Esc/Back returns to the title.
 
 **If you move a prop in `hub_art.rs`, update the matching numbers in
 `screens.rs`:** blit positions, click rects, prompt anchors, floor surfaces,
 and bell anchors. Mode bells stay at least 30 px apart in x (tested).
 
-## The Dive, the descent and the Weave (unreleased)
+## The Dive, the descent and the Weave (0.7.0)
 
 - `Screen::Dive(f32)`: the 28 s cutscene (`DIVE_SECS`, `dive_sink`,
   `dive_line`). It ends in `App::start_descent` (`src/main.rs`), a
@@ -228,7 +237,7 @@ and bell anchors. Mode bells stay at least 30 px apart in x (tested).
     (refraction replaces the CPU Water Sway when shaders are on; still only
     if Water Sway is on), rune/bell/lantern reflections, abyssal falloff.
   - `hub_rift`: dark spiral shimmer inside the portal (L1 ≤ 26 from (240,122)).
-  - `glow`: dithered disc on an art grid (`Grid { ox, oy, cell }`): piton and
+  - `glow`: disc of hard-edged, stepped-alpha rings on an art grid (`Grid { ox, oy, cell }`): piton and
     frozen-bell glows, dark pools behind thorns and rime faces.
   - `tower_bg`, `tower_ice`: bound while drawing the crevasse panels and the
     ice tiles; altitude grading via `band_weights(m)`, frost glint in world
@@ -251,14 +260,15 @@ and bell anchors. Mode bells stay at least 30 px apart in x (tested).
 
 ## Title scene (`src/title_art.rs` ↔ `assets/title/*.svg`)
 
-- Four layers drawn by the author as SVGs and embedded with `include_str!`:
+- Four pixel layers kept as SVGs (repainted for the redesign, lit from the upper right) and embedded with `include_str!`:
   `sky`, `iceberg`, `fog_back`, `fog_front`, **drawn in that order** (the
   "back" fog is in front of the Berg; only `fog_front` is nearer).
 - Every layer is **384×216**. `parse_pixel_svg` reads only pixel exports:
   `<svg width height>`, one `<path fill="#RRGGBB" d>` per colour, runs written
   `M{x} {y}h{w}v1h-{w}z`. Anything else (curves, `rgb()`, transforms,
   opacity) fails the tests and panics at startup, so re-export edited SVGs the
-  same way. The colours must stay in the 6-tone ice ramp (tested).
+  same way. The colours must stay in the 6-tone ice ramp, and `fog_front` uses only
+  `ICE_VOID` and `RUIN_1` (both tested). Both fogs wrap without a seam.
 - `TitleArt { sky, fog_back, iceberg, fog_front, stars }`: `stars` are the
   bright sky pixels (`ICE_BRIGHT/HI/SPARK`), all above y 120.
 - `draw_title_backdrop` (screens.rs) scales the scene to **cover** the screen
@@ -273,8 +283,19 @@ and bell anchors. Mode bells stay at least 30 px apart in x (tested).
 
 ## Settings terminal (`settings_layout` in `src/screens.rs`, `src/settings_art.rs`)
 
-One framed panel with Falling, General and Effects. It is one column when that
-fits or the screen is narrow (then it scrolls), else two.
+Every non-hub menu shares this look: `ui::frame` draws the riveted slate frame
+(`settings_art::FRAME`) over dark glass with scanlines, `ui::plate` /
+`Ui::plate_button` are raised slate keys, `ui::cell` a recessed cell, and
+chosen or focused means an `ICE_SHADOW` fill with a `GOLD_HI` edge. Decks,
+Loaded, Roster, Results, Log and Records sit over the dimmed title scene;
+Pause and the quiz sit over the live climb. `Ui::button` is for the hub only.
+The Log scrolls (`App::log_scroll`).
+Layouts tested without a window are pure functions of the screen size:
+`ui::column_in`, `ui::frame_inner_in`, `foot_rect`, `roster_layout`,
+`deck_row`, `results_layout`, `controls::Pads::new`.
+
+Settings itself is one framed panel with Falling, General and Effects. It is
+one column when that fits or the screen is narrow (then it scrolls), else two.
 `settings_controls_stay_inside_the_terminal` checks the layout.
 
 ## Sound (`src/sound.rs`)
@@ -350,7 +371,7 @@ quad-snd would decode it to about 185 MiB.
   `quiz_ui::tests::offer_asks_only_box_1_cards_and_falls_back`,
   `right_answer_above_box_1_is_not_recalled`;
   `save::tests::run_log_keeps_the_newest_twelve_and_survives_old_saves`
-- Unreleased, `hub_art::tests`: `tapestry_palette_is_full_spectrum_and_never_hers`,
+- 0.7.0, `hub_art::tests`: `tapestry_palette_is_full_spectrum_and_never_hers`,
   `tapestry_deepens_through_three_bands`,
   `tapestry_frames_shimmer_but_her_braid_holds`,
   `braid_and_bell_are_framed_in_outline`, `woven_faces_emerge_from_the_weft`,
@@ -358,7 +379,7 @@ quad-snd would decode it to about 185 MiB.
   `the_lit_tapestry_stays_in_the_hull_in_thread_colours`,
   `the_berg_breaks_into_pieces_that_cover_it_once`,
   `sunken_bell_rests_at_the_keel_below_her`
-- Unreleased, elsewhere: `screens::tests::her_name_is_frost_and_follows_the_choice`,
+- 0.7.0, elsewhere: `screens::tests::her_name_is_frost_and_follows_the_choice`,
   `endings_move_in_order`;
   `game::tests::the_descent_starts_drained_on_row_0_and_ends_at_the_keel`;
   `tower::tests::descent_zigzags_from_row_0_to_the_keel`,
@@ -370,6 +391,17 @@ quad-snd would decode it to about 185 MiB.
   `tower_art::tests::horned_rime_face_is_the_same_face_with_slate_horns`,
   `roster_portraits_are_ten_people_sharpening`;
   `lineup::tests::portraits_sharpen_with_study_later_climbers_later`
+- Unreleased hub: `screens::tests::a_jump_under_the_rift_lifts_her_into_it`,
+  `a_jump_elsewhere_only_hops`, `stations_answer_to_reach_and_clicks`,
+  `hub_controls_clear_the_header_pads_and_water`.
+- Unreleased polish: `lineup::tests::field_records_*`,
+  `quiz::tests::mastery_is_full_only_when_every_card_is_in_the_top_box`,
+  `save::tests::mastery_ignores_cards_no_longer_in_the_deck`,
+  `controls::tests::pads_and_zones_stay_on_screen_and_apart`,
+  `screens::tests::menu_buttons_stay_on_a_phone_and_a_desktop`,
+  `roster_cards_hold_every_record_whole`,
+  `mastery_bar_clears_the_deck_text_and_delete_button`,
+  `results_show_explanations_where_there_is_room`
 
 When a change is intentional, rewrite these tests to state the new rule.
 Don't delete them.

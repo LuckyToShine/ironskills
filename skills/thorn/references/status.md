@@ -1,10 +1,25 @@
 # THORN status and Berg summary
 
-Checked against `main` on 2026-12-26. The last release is v0.6.11
-(2026-12-06). Newer work is on `main` under `[Unreleased]` in `CHANGELOG.md`,
-and `Cargo.toml` still says 0.6.11. Plans and specs call this work 0.7.0.
+Checked against `main` on 2026-12-27. The last release is v0.7.0
+(2026-12-27).
 
-## On `main`, unreleased
+## On `main`, unreleased (after v0.7.0)
+
+- Web: the deck loader and the typed-answer field use the terminal look; a
+  deck file can be dropped on the dialog. The Android keyboard no longer
+  covers the field: `bridge.js` lifts the canvas (`placeText`).
+- Touch pads: zones fill the band and reach the screen's edges; tall phones
+  get guessed safe margins (`controls::margins`).
+- Roster: ten cards, each with a field record that thaws with its portrait.
+- Tutorial: drawn with the climb's cliffs, ledges, boot shadow and HUD.
+- Hub: no bottom button bar. A jump under the Rift starts the run with a
+  visible leap; each station shows a tappable prompt chip when Yeti is near;
+  the Current is charted at the altar; Back is a top-left arrow chip.
+- Mastery bars on Decks and Loaded; box, answer and explanation for each
+  missed card on Results; explanations in the quiz are no longer cut at 3
+  lines. No save changes.
+
+## Released in v0.7.0
 
 - The descent: after the Dive's cutscene, `App::start_descent` runs
   `Game::descent`, 60 rows down from row 0 to the keel. Yeti starts with 25
@@ -30,13 +45,15 @@ and `Cargo.toml` still says 0.6.11. Plans and specs call this work 0.7.0.
   of the peak (`HEADER_SKY`). A drowned bell lies beside the hull
   (`DROWNED_BELL_AT`). It is not the bell at the keel (`SUNKEN_BELL`).
 - New climb art in `src/tower_art.rs`: ice cliffs on both sides with cracks
-  and rope rings, a height mark every 10 m, four ledge shapes, and three
+  and rope rings, a height mark every 10 m, five ledge shapes, and three
   parallax crevasse layers.
 - New climb HUD: one top bar with height, best, Current and clock, and the
   Energy gauge under its left end.
 - Settings is an expedition terminal (`src/settings_art.rs`): one column, or
   two when the screen is wide but short.
-- The title scene is relit, and the crop on tall screens keeps the Berg in
+- Every menu but the hub shares that terminal look, and so do Pause and the
+  quiz. The Log scrolls.
+- The title scene and the introduction are repainted in flat facets, and the crop on tall screens keeps the Berg in
   view.
 - CI (`.github/workflows/`) runs the tests, clippy and the wasm build on every
   push and pull request.
@@ -44,7 +61,7 @@ and `Cargo.toml` still says 0.6.11. Plans and specs call this work 0.7.0.
 ## Released (v0.6.11 and earlier)
 
 - The Singing Berg hub (`src/hub_art.rs`): glacial massif, 7 mode bells
-  (on an ice arch in v0.6.11, on a rope on `main`), rigging with 11 decorative
+  (on an ice arch in v0.6.11, on a rope since 0.7.0), rigging with 11 decorative
   bells, the carved **þ** rune whose bowl is the Rift, dark water with the
   submerged hull, ruin shelf with lantern, achievement wall and CRT.
 - 0.6.11 (2026-12-06): title screen on one safe frame with a wordmark twice
