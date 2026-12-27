@@ -35,6 +35,7 @@ hum level, and the Team lineup's fiction (`~/obsidian/me/Thorn/plan.md`).
 | `references/gameplay.md` | Anything about rules, numbers, modes, decks, saves, controls, tutorial, team lineup, Yeti. |
 | `references/codebase.md` | Writing or reviewing Rust: the module map, the hub drawing contract, coordinates, sound, tests, build commands. |
 | `references/img2rs.md` | Turning an image, sprite sheet, GIF or video into Rust pixel art or an animation: palette quantizing, frame arrays, `anim_t` timing, tests. |
+| `references/prompts.md` | Writing prompts for coding or art agents. |
 | `references/berg-redesign.md` | What is done, what is partly done (the Dive), and what is open. |
 
 ## Snapshot (v0.6.9)

@@ -5,13 +5,15 @@ Use this guide when writing copy-paste XML prompts for coding or art agents work
 ## Target aliases
 
 - `ccn`: Claude Code on the NixOS desktop (Intel i3-4130, 4 threads, no GPU). Run `cargo` inside `nix-shell`, or let `./build.sh` enter it.
-- `cct`: Claude Code in F-Droid Termux on Samsung SM-A556E (8-core Exynos 1480 ARM64, about 2 GB free RAM). Run one heavy build or test command at a time.
+- `cct`: Claude Code in F-Droid Termux on Samsung SM-A556E (8-core Exynos 1480 ARM64, about 2 GB free RAM). Tell it to run `export S=/storage/emulated/0` first and use `$S` for shared storage. Run one heavy build or test command at a time.
 - `agyn`: Antigravity CLI (`agy`) on the NixOS desktop. Use it for visual inspection or batch prep outside Claude Code.
+- `cdu`: Claude Duet. It runs on its own online computer. It cannot see local paths, `$S`, or local skills. Use GitHub links or attached files, and write the rules it needs into the prompt.
 
 ## Default skill stack
 
-Include only the skills the task actually needs:
+Always include `graphify`. Include the others only when the task needs them:
 
+- `graphify`: query the code graph before reading many files.
 - `thorn`: load first for repo layout, `hub_art.rs` and `screens.rs` coordinates, lore rules, and tests.
 - `pixl`: load for `480x270` pixel art, value separation, cool-shifted shadows, warm accents, and cluster cleanup.
 - `ponytail`: smallest clean edit.
@@ -19,10 +21,29 @@ Include only the skills the task actually needs:
 
 Skip video or HyperFrames skills (`hyperframes`, `media-use`, `claude-video-vision`, `ffmpeg-skill`, `gsap-core`) unless the task is a separate video edit.
 
+## Graphify in every prompt
+
+Every prompt loads `graphify` and tells the agent to:
+
+1. Query the existing graph in `graphify-out/` before reading many files. Build one with `/graphify .` only if there is none.
+2. If `graphify` is missing, install it and continue. In Claude Code, run `uv tool install graphifyy && graphify install`. In `agy`, run `uv tool install graphifyy && graphify antigravity install`. The stop rule for missing skills does not apply to `graphify`. On `cct`, `uv tool install graphifyy` fails to build, so use the copy already installed at `~/.local/bin/graphify`.
+3. Keep `graphify-out/` out of commits unless the repo already tracks it.
+
+## Swarms and git worktrees
+
+When a prompt splits work between agents:
+
+1. Give each agent its own files if you can.
+2. If the project is a git repo and agents share files, give each agent its own worktree and branch, for example `git worktree add ../<repo>-<track> -b <track>`. Never let two agents edit the same checkout.
+3. Do not commit or stash the user's changes before the split. If the task needs uncommitted changes, stop and ask, because a new worktree will not have them.
+4. A new worktree has only tracked files and its own `target/`. On `cct` and `ccn`, let only one agent run `cargo` at a time.
+5. One lead agent merges the branches one at a time, fixes conflicts, and then runs the checks. Remove a worktree with `git worktree remove` only after its branch is merged. Never use `--force`.
+6. If the project is not a git repo, do not create one. Give agents separate files, or run agents that need the same file one at a time.
+
 ## Rules for every THORN prompt
 
 1. Write in plain, simple English. Use short, direct sentences. Avoid em dashes, en dashes, filler, and "not X, but Y" contrasts.
-2. State exact file paths. For Android handoffs, check paths under `/storage/emulated/0/` (for example `/storage/emulated/0/thorn-hub.html`).
+2. State exact file paths. For Android handoffs, check paths under `/storage/emulated/0/` (for example `$S/thorn-hub.html`).
 3. Keep scope tight. Name the exact files to edit and the files to leave alone (`web/thorn.wasm`, `web/gl.js`, `web/audio.js`, `assets/title/*.svg`).
 4. Separate static art from runtime layers. Keep Yeti out of `bg_ruins` and `berg_and_shelf` so the runtime player sprite draws cleanly on top.
 5. Enforce the locked palette constants (`ICE_VOID`, `ICE_SHADOW`, `ICE_MID`, `ICE_BRIGHT`, `ICE_HI`, `ICE_SPARK`, `OUTLINE`, `SKY_VOID`, `RUIN_1..3`, `STONE_DARK/MID/HI/RIM`, `GOLD_*`, `CRIMSON_*`, `ROBE_*`, `CRT_GLOW`). Do not introduce stray hex colors or smooth gradients.
@@ -66,7 +87,8 @@ Use `cargo nextest run` on `cct` only if it is installed.
 
 ```xml
 <skills>
-Load these skills first and stop if any required skill fails to load:
+Load these skills first and stop if any required skill fails to load. If `graphify` is missing, install it with `uv tool install graphifyy && graphify install` and continue:
+- `graphify` (query the graph first; run `/graphify .` only if there is no graph)
 - `thorn`
 - `pixl` (keep only for art or layout tasks)
 - `ponytail`
@@ -74,7 +96,7 @@ Load these skills first and stop if any required skill fails to load:
 </skills>
 
 <role_and_objective>
-You are working in `~/thorn` on `<ccn | cct | agyn>`.
+You are working in `~/thorn` on `<ccn | cct | agyn | cdu>`.
 <State the exact goal and any source file or reference path.>
 Keep scope tight. Do not touch unrelated systems or built web files.
 </role_and_objective>
@@ -86,8 +108,13 @@ Keep scope tight. Do not touch unrelated systems or built web files.
 3. Update any affected tests. Never delete them.
 </required_changes>
 
+<swarm_execution_plan>
+<Only when splitting work: one track per agent with its files. If agents share files, one git worktree and branch per agent, then one lead agent merges and runs checks.>
+</swarm_execution_plan>
+
 <environment_and_hard_rules>
 - Target machine: <ccn (NixOS, i3-4130, 4 threads) | cct (Termux, SM-A556E, ~2 GB free RAM)>.
+- <cct only: run `export S=/storage/emulated/0` first.>
 - Do not edit `web/thorn.wasm`, `web/gl.js`, `web/audio.js`, or `assets/title/*.svg`.
 - Keep THORN's locked palette constants, `480x270` pixel grid, and lore bans.
 </environment_and_hard_rules>
@@ -102,5 +129,5 @@ Stop before running `publish.sh`, bumping versions, or creating git tags.
 ## Output format
 
 1. One copyable XML prompt block.
-2. One summary line: `Target: ccn (NixOS) | <one plain sentence>`, `Target: cct (Termux) | <one plain sentence>`, or `Target: agyn (NixOS) | <one plain sentence>`.
+2. One summary line: `Target: ccn (NixOS) | <one plain sentence>`, `Target: cct (Termux) | <one plain sentence>`, `Target: agyn (NixOS) | <one plain sentence>`, or `Target: cdu (Claude Duet) | <one plain sentence>`.
 3. Add a short setup note below only when a reference image or path needs to be attached.

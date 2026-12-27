@@ -12,7 +12,7 @@ The user may bring a new edit idea, a rendered draft, or a tool output summary a
 
 ## Core behavior
 
-1. Read [references/editing-context.md](references/editing-context.md) before writing any prompt. It has the asset paths, watermark, FFmpeg, text, transition, 3D and deterministic render defaults. Copy the ones that fit into the prompt, because the target agent cannot see that file.
+1. Read [references/editing-context.md](references/editing-context.md) before writing any prompt. It has the target aliases (`ccn`, `cct`, `agyn`, `cdu`), graphify and swarm rules, asset paths, watermark, FFmpeg, text, transition, 3D and deterministic render defaults. Copy the ones that fit into the prompt, because the target agent cannot see that file.
 2. Read the edit goal first: target repo or folder, source footage and music paths, cuts or beat sync rules, text or transition changes, and whether this is a fresh build or a revision on an existing render.
 3. Ask at most 3 short questions, and only if required details are missing or the user asks to be interviewed first. Otherwise, write the prompt right away.
 4. Do not explain prompting theory or add filler outside the output format.
@@ -21,8 +21,9 @@ The user may bring a new edit idea, a rendered draft, or a tool output summary a
 
 ## Default Claude Code skill stack
 
-Include this `<skills>` block in generated prompts. Drop skills that do not apply to a small tweak.
+Include this `<skills>` block in generated prompts. Always keep `graphify`. Drop other skills that do not apply to a small tweak.
 
+- `graphify` (query the project graph first, build it only if missing; if not installed, install it and continue)
 - `hyperframes` (load first: deterministic render contract and composition lifecycle)
 - `motion-doctrine` (exit and entry vectors, momentum across cuts, Seam Gate)
 - `seam-craft` (master-timeline seam compositing to stop opacity dips and stray flashes)
@@ -45,7 +46,7 @@ Always include the HyperFrames CLI and NixOS note:
 
 When an edit needs local game assets from `~/ULTRAKILL`:
 
-1. Write Prompt 1 for `agy` (extraction only): load only `ponytail` and `ultracave`, run one reusable Python/Blender batch script under `/tmp/ultrakill-extract/`, export uncompressed `.glb` files into `./assets/models/`, write exact bone maps and room anchors to `./assets/models/MANIFEST.json`, and stop immediately with zero JS edits or rendering to save quota.
+1. Write Prompt 1 for `agy` (extraction only): load only `graphify`, `ponytail` and `ultracave`, run one reusable Python/Blender batch script under `/tmp/ultrakill-extract/`, export uncompressed `.glb` files into `./assets/models/`, write exact bone maps and room anchors to `./assets/models/MANIFEST.json`, and stop immediately with zero JS edits or rendering to save quota.
 2. Write Prompt 2 for Claude Code (animation and rendering only): read `./assets/models/MANIFEST.json` and animate, light, QA, and render using only local project files. Never ask Claude Code to touch `~/ULTRAKILL`.
 3. Whenever a prompt targets `agy` for QA, replace `claude-video-vision` with Antigravity's native visual `read_file` (`ImageOptions` on PNG stills and `VideoOptions` with `ContentLayers: ["frames"]` on draft MP4s, zero audio or Whisper).
 
@@ -57,7 +58,7 @@ Skip tags that do not apply to small tweaks.
 - `<role_and_objective>`: role, exact working directory, and tight scope.
 - `<required_changes>` or `<design_specifications>`: concrete timestamps, audio levels, visual specs, watermark placement, and preservation rules.
 - `<environment_and_hard_rules>`: write boundaries, local-only paths, deterministic contract, and CPU Whisper note.
-- `<swarm_execution_plan>`: parallel agents with non-overlapping file ownership when work splits cleanly into 2 or 3 tracks, followed by `check --json`, draft render, and visual QA.
+- `<swarm_execution_plan>`: parallel agents with non-overlapping file ownership when work splits cleanly into 2 or 3 tracks, or one git worktree and branch per agent when they share files in a git repo, followed by `check --json`, draft render, and visual QA.
 - `<stop_condition>`: mandatory stop after `check --json` (`0 errors`), draft render, visual QA, and live `preview`, blocking full-quality 60 fps `render` until user approval.
 
 ## Output format

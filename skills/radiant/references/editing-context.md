@@ -4,6 +4,32 @@ Use these defaults whenever they fit the request. Override them when the user as
 
 The domain is ULTRAKILL gameplay and 3D meme edits: Radiant bosses, parries, hitstops, coin ricochets, K.O.s, and beat-synced short-form and TikTok edits.
 
+## Target aliases
+
+- `ccn`: Claude Code on the NixOS desktop (Intel i3-4130, 4 threads, no GPU).
+- `cct`: Claude Code in Termux on the Android phone (about 2 GB free RAM). Tell it to run `export S=/storage/emulated/0` first and use `$S` for shared storage. Run one heavy command at a time. The NixOS Chromium settings do not apply.
+- `agyn`: Antigravity CLI (`agy`) on the NixOS desktop.
+- `cdu`: Claude Duet. It runs on its own online computer. It cannot see local paths, `$S`, or local skills. Use GitHub links or attached files, and write the rules it needs into the prompt.
+
+## Graphify in every prompt
+
+Every prompt loads `graphify` and tells the agent to:
+
+1. Query the existing graph in `graphify-out/` before reading many files. Build one with `/graphify .` only if there is none.
+2. If `graphify` is missing, install it and continue. In Claude Code, run `uv tool install graphifyy && graphify install`. In `agy`, run `uv tool install graphifyy && graphify antigravity install`. The stop rule for missing skills does not apply to `graphify`. On `cct`, `uv tool install graphifyy` fails to build, so use the copy already installed at `~/.local/bin/graphify`.
+3. Keep `graphify-out/` out of commits unless the repo already tracks it.
+
+## Swarms and git worktrees
+
+When a prompt splits work between agents:
+
+1. Give each agent its own files if you can.
+2. If the project is a git repo and agents share files, give each agent its own worktree and branch, for example `git worktree add ../<repo>-<track> -b <track>`. Never let two agents edit the same checkout.
+3. Do not commit or stash the user's changes before the split. If the task needs uncommitted changes, stop and ask, because a new worktree will not have them.
+4. A new worktree has only tracked files. Copy the ignored clips, audio, fonts, and models each agent needs into its `./assets/`, because HyperFrames projects must not use symlinks. Render from one worktree at a time.
+5. One lead agent merges the branches one at a time, fixes conflicts, and then runs the checks. Remove a worktree with `git worktree remove` only after its branch is merged. Never use `--force`.
+6. If the project is not a git repo, do not create one. Give agents separate files, or run agents that need the same file one at a time.
+
 ## Local assets
 
 These are read-only unless the user asks to export or push.
