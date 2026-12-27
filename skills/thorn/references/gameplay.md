@@ -1,4 +1,6 @@
-# Gameplay — what is built (v0.6.5)
+# Gameplay: what is built
+
+Released: v0.6.11. On `main` but not released: marked "(unreleased)" below.
 
 All numbers are from the source. Units: 1 tile = 1 m = 16 px. The world is
 y-up (row 0 is the floor).
@@ -7,15 +9,20 @@ y-up (row 0 is the floor).
 
 `Title` → (PLAY) → `Intro` → `Tutorial`, if the intro is set to play, else
 `Modes` (the hub) → `Climb` → `Results` → (after a Summit top, the **Dive**
-button) `Dive` → `Weave` (walk to her braid; S stays, W pulls free; an
-ending plays) → hub. From the hub's CRT: `Log`; from the wall: `Records`.
-`Intro` is 8 dialogue lines over 37 s with pixel art (`src/intro_art.rs`) and, on web, the singer's song; skippable after 1 s.
-Also reachable: `Decks` → `Loaded`, `Settings`, `Lineup` (Team
-Setup).
+button) `Dive` → the descent, a `Climb` on `Game::descent` (unreleased) →
+`Weave` (walk to her braid; hold down to draw at the bell and stay, hold up
+to draw along the braid and pull free; an ending plays) → hub. From the hub's
+CRT: `Log`; from the wall: `Records`. The Log also opens `Dive` once all 8
+pages are thawed (unreleased).
+`Intro` is 7 dialogue lines over 37 s with pixel art (`src/intro_art.rs`) and, on web, the singer's song; skippable after 1 s.
+Also reachable: `Decks` → `Loaded`, `Settings`, `Roster` (unreleased; it was
+`Lineup`, Team Setup, in v0.6.11).
 
 **Title screen:** starts in a "PRESS ANY BUTTON" state, then shows a menu
-(PLAY, DECKS, TEAM SETUP, SETTINGS) with a sound toggle (♪) and a
-FULLSCREEN button. Its backdrop is a distant view of the Singing Berg (the
+(PLAY, DECKS, ROSTER, SETTINGS; the third was TEAM SETUP in v0.6.11) in the
+bottom left, under the wordmark, with a sound toggle (♪, key M) and a
+FULLSCREEN button (key F) in the top right. The active deck is a subtitle
+under the wordmark; clicking it opens Decks. Its backdrop is a distant view of the Singing Berg (the
 author's SVGs in `assets/title/`, drawn by `src/title_art.rs`): night sky with
 twinkling stars, the Berg, and two fog banks drifting at different speeds. It
 fades in on entry. No character stands on the title screen.
@@ -49,8 +56,10 @@ The physics runs at a fixed 60 Hz. The hitbox is 0.75 × 1.375 tiles.
   there strikes it once per run and opens the quiz as an offer
   (`QuizPanel::open_offer`): only Box 1 cards (normal picks if none), and
   each right answer pays its gain twice.
-- HUD: a lightning bar in the top left. It blinks under 20%, and shows
-  "OUT OF ENERGY!" at 0.
+- HUD (unreleased layout): one bar along the top with the height, the best and
+  the Current on the left and the clock on the right. It ends before the quiz
+  button. Narrow screens drop the Current. The Energy gauge sits under the
+  bar's left end. It blinks under 20% and shows "OUT OF ENERGY!" at 0.
 
 ## Falls (`src/falling.rs`, set in Settings)
 
@@ -66,12 +75,30 @@ The physics runs at a fixed 60 Hz. The hitbox is 0.75 × 1.375 tiles.
 - 24 tiles wide, including the walls. Generated in 32-row chunks on demand,
   endless, and the same for the same seed. Seeds are labelled **Currents**
   in the UI (hub, climb HUD, results).
-- Each rise is 2–4 rows. The widest safe gap is 5, 4, or 3 columns for a rise
-  of 2, 3, or 4. Platforms are 4–7 wide at the bottom and 2–4 wide from 300 m.
+- Each rise is 2 to 4 rows. The widest safe gap is 5, 4, or 3 columns for a rise
+  of 2, 3, or 4. Platforms are 4 to 7 wide at the bottom and 2 to 4 wide from 300 m.
   Thorns appear from 20 m and get more frequent with height.
 - `tests/reachability.rs`: a bot using the real physics climbs every platform
   pair up to 300 m on 1000 seeds. Any change to physics or the tower must keep
   this passing.
+
+## The descent (unreleased, `Tower::descent`, `Game::descent`)
+
+- Starts after the Dive's cutscene on the current deck (`App::start_descent`),
+  or skips straight to the Weave if no deck is loaded.
+- 60 rows (`DESCENT_ROWS`) from a ledge at row 0 to the keel floor. Ledges
+  hang from alternate walls, 4 to 6 rows apart (`DESCENT_DROP`) and 12 to 15
+  tiles wide (`DESCENT_LEDGE_W`), so walking off an open end always lands on
+  the next one, even at 0 Energy.
+- No thorns, checkpoints or respawns (`FallMode::NoMercy`). Yeti starts with
+  25 Energy (`DESCENT_ENERGY`).
+- Every right answer thaws 6 letters of the first found page that still has
+  frost, hers or the surveyor's, not only Box 1 answers. If no page has frost
+  left, it only gives Energy. Box changes are not stored, so study points and
+  spires do not move.
+- The HUD shows `Depth: N m`. Nothing is logged and no best is kept. Standing
+  on the keel opens the Weave; "Quit run" returns to the hub.
+- No music. The jump and quiz effects still play.
 
 ## Modes (`src/modes.rs`)
 
@@ -87,12 +114,12 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
 
 - Open the quiz with the top-right button or `Q`; close it with X, Esc, or `Q`.
   The game pauses while it is open.
-- Multiple-choice questions have up to 4 options (click, or keys 1–4). Typed
+- Multiple-choice questions have up to 4 options (click, or keys 1 to 4). Typed
   questions use an HTML text field on the web. Answers are checked
   case-insensitively, with spaces trimmed and collapsed.
 - After each answer, feedback shows for 2 s (skip it with click, Space, or
   Enter).
-- Question order uses Leitner boxes 1–5 (weights 16/8/4/2/1) and never repeats
+- Question order uses Leitner boxes 1 to 5 (weights 16/8/4/2/1) and never repeats
   the same question twice in a row. A missed question goes back to box 1.
 - Wrong options come from the deck's own wrong answers first, then from other
   questions' answers.
@@ -120,8 +147,17 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
   and bests (`summit_secs`, `time_attack_m[3]`, `endless_m`). One corrupt
   deck is dropped without losing the others.
 - Settings: `fall`, `volume`, `character`, `intro_replay`
-  (Never / Once / Always).
-- The Team lineup is a separate key, `thorn_lineup`.
+  (Never / Once / Always), `motion_blur`, the Effects toggles
+  (`quiz_frost`, `rift_wipe`, `water_sway`, `boot_puffs`, `rune_breath`, all on)
+  and `shaders` (off by default, 0.6.10).
+- The old Team lineup is a separate key, `thorn_lineup`. `main` no longer
+  shows it, but still loads it, raises its levels and slots with study
+  points, and writes it back.
+- **The Weave's mark (unreleased):** save key `mark`, one byte. Bit 1
+  (`MARK_STAYED`): she stayed at least once, so her hair is brown. Bit 2
+  (`MARK_PULLED`): she pulled free at least once, so the rime faces have
+  slate horns. `Save::remember_weave` adds bits and never clears one. A
+  missing or malformed value loads as 0 and the rest of the save survives.
 - **Derived progress (no stored fields):** `study_points()` = Σ(box − 1);
   `spires()` = study milestones passed (`SPIRE_STUDY_POINTS` 10, 25, 50, 100,
   200) + 1 once any deck has a Summit time, max 6; `achievements()` = 9
@@ -131,7 +167,9 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
   found, else 1 + thaw steps). Page k sits on the left end of the checkpoint
   ledge of band k (40 to 320 m); standing there files it. A Recalled card
   (Box 1 answered right) thaws 6 letters of the first page with frost. Read
-  them in the Log (E at the CRT).
+  them in the Log (E at the CRT). `Save::all_pages_thawed` (unreleased) opens the
+  Dive from the Log: `CURRENT -60` prints under the pages, and following it
+  dives.
 - **Run log (0.6.5):** save key `runs`, the last 12 preformatted lines
   (`C 081234  SUMMIT  300 M  05:12`), newest first, shown above the pages
   in the Log. Filed by `Save::log_run` in `finish_run`.
@@ -148,14 +186,24 @@ saves. You can replay it from Settings.
 ## Character
 
 **Yeti** is the only character (`src/yeti.rs`): purple robe, red boots, frost
-hair, slate-stone horns and bow. 12-frame run with flowing hair, tucked jump
+hair (brown after the first stay, unreleased), slate-stone horns and bow. 12-frame run with flowing hair, tucked jump
 and fall poses; she walks when out of Energy. The Character screen, the `C` key and the
 drone were removed in 0.6.0; saves that picked another character load as
 Yeti. Her lore is in `lore.md` §2 and §2A.
 
-## Team Setup (`src/lineup.rs`)
+## Roster (unreleased, `Screen::Roster`)
 
-Modelled on *The Battle Cats*' team setup: 10 roster units, each with 3 forms
+Ten portraits (24×32, `tower_art::build_roster_portrait_pixels`) of the
+climbers frozen in the tower, labelled `No. 1` to `No. 10`. Each has 5 frost
+stages, 0 frozen over to 4 clear. `lineup::portrait_stage(points, k)` gives
+climber `k` one stage per `5 × (k + 1)` study points, so the first is clear at
+20 points and the last at 200. Points can fall when cards are missed, so a
+portrait can frost over again. Cosmetic only. Opened from the title menu,
+bell 6 and the hub bar.
+
+## Team Setup (`src/lineup.rs`, in v0.6.11; the screen is gone on `main`)
+
+The data model and its tests are still in `src/lineup.rs`. Modelled on *The Battle Cats*' team setup: 10 roster units, each with 3 forms
 (Base / Evolved / Alt); a 2×5 formation grid; 19 preset slots (3 unlocked at
 the start); copy, paste, clear, auto-fill, and rename; plus a cannon, style,
 and foundation loadout. Unit levels and unlocked slots come from **study
@@ -166,17 +214,17 @@ bonus = points/10). **No game mode uses the team yet.**
 
 | Input | Effect |
 |---|---|
-| A/D or ←/→ (hold) | Walk along the base (player x is clamped to 0.28–0.74 of the hub width) |
+| A/D or ←/→ (hold) | Walk along the base (player x is clamped to 0.28 to 0.74 of the hub width) |
+| Touch pads | Left, right, jump (the same pads as the climb) |
 | J / L | Move the focus to the previous / next bell in screen order (wraps; never strikes) |
 | K | Strike the focused bell |
 | Space / W / ↑ | Jump; W, ↑, or the jump button at the portal **starts the run** |
 | E / Enter | Use the nearby station: altar → Decks; portal → start; achievement wall → Records; CRT (right of hub x 330) → Log; elsewhere → strike the selected bell |
-| Top action diamond | Slash: strike the bell nearest the player by x |
-| Right action diamond | Fire a bolt that homes in on the selected bell |
-| Click a bell | Strike it; clicking the Decks (5) or Team (6) bell opens that screen right away |
+| Click a mode bell | Strike it; clicking the Decks (5) or Roster (6) bell opens that screen right away |
+| Click a rigging bell | Ring its own pitch |
 | Click the portal, altar, wall or CRT | Same as interacting with them |
 | Esc or the top-left button | Back to Title |
-| Bottom bar | Random Current / enter a Current; Back / Team / Start |
+| Bottom bar | Random tower / Chart a Current (enter a seed); Back / Roster / Start |
 
 Striking a mode bell sets the mode. The top banner shows "Mode · Best ·
 Deck" and a one-line rule. Each bell plays one of 5 pentatonic chimes

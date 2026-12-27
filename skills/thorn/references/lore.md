@@ -74,7 +74,7 @@ Her own name is gone. She traded it early, one of the first things the Berg took
 - (a) Recommended: the name is never recovered. She answers to the outsiders' word because it is the only one left. It never gets explained in UI text.
 - (b) The name thaws in the Dive, as the last thread she takes back (§7A, `plan.md` §6, "the payoff must be personal").
 - (c) The poem's own giantess name, *Varðrún* ("ward-secret"), is the name she traded. Risk: the stanza makes Varðrún the giant's wife, so it reads as borrowed.
-- (d) Chosen (Canon, 2026-12-05, with the singer's motive below): the name is the price of the ending. The singer kept her own name when she left the weave. In the Weave she offers Yeti her own name back: pulling her thread free returns the name (bad ending); staying in the weave means she stays "Yeti" for good, answering to a word strangers wrote about her (good ending). The good ending now costs her something, and the bad ending is the only thing she has ever been offered back. The name itself is never shown or spoken, in either ending. Fits (a) for the good ending and keeps (b)'s "payoff must be personal". In the Weave the offer is shown, not said: her name lies beside her braid as a word of frost glyphs (`░`), never readable.
+- (d) Chosen (Canon, 2026-12-05, with the singer's motive below): the name is the price of the ending. The singer kept her own name when she left the weave. In the Weave she offers Yeti her own name back: pulling her thread free returns the name (bad ending); staying in the weave means she stays "Yeti" for good, answering to a word strangers wrote about her (good ending). The good ending now costs her something, and the bad ending is the only thing she has ever been offered back. The name itself is never shown or spoken, in either ending. Fits (a) for the good ending and keeps (b)'s "payoff must be personal". In the Weave the offer is shown, not said: her name lies beside her braid as a word of frost glyphs (`░`), never readable. Built in the unreleased work on `main` (`NAME_GLYPHS`, `name_at` in `src/screens.rs`): staying lets the glyphs fade where they lie; pulling free carries them to her.
 
 ### The poem as a verdict (Proposed)
 
@@ -152,7 +152,7 @@ Supporting changes (Proposed):
 
 - A barefoot frozen climber. One fixed climber sits in the ice just above the 320 m ledge in every Current, barefoot, with a piton and a closed logbook: he went on after page 8 and got no further. The other frozen climbers stay seeded (§5). Never labelled.
   - Built (2026-12-05): `SURVEYOR` in `src/game.rs`, column 4, row 330, the same in every Current. His sprite (`build_surveyor_pixels` in `src/tower_art.rs`) has the same outline as the others, with frost-white bare toes and a closed logbook on his knees. The ordinary climbers now wear dark boots, so his bare feet stand out. Seeded climbers keep 20 rows clear of him.
-- He never appears in the Weave as a figure. His thread is the one crimson strand in the Tapestry that isn't hers, near her braid: the boots' colour, woven in.
+- He never appears in the Weave as a figure. His thread is the one crimson strand in the Tapestry that isn't hers, near her braid: the boots' colour, woven in. Not built: the 0.7.0 Tapestry has many crimson strands, and none is marked as his.
 - Old samples from `plan.md` §8.3 ("Day 3. The cut on my palm…", "Day 9. We charted the east current…", "Day 31. I answered everything…", "Day 40. There is no one at the top…"): retired from `src/logbook.rs` (2026-12-05). The CRT's first-visit lines are controls help, so they did not go there.
 - Page 8 and the closed logbook: he writes page 8 by the lantern, then climbs barefoot. It is found on the 320 m ledge because he tore it out there, the last thing he left for whoever came next. His logbook in the ice is closed and one page short. Never explained.
 
@@ -168,7 +168,7 @@ Feedback (built): as spires accumulate, the Berg's hum deepens in pitch and the 
 
 ## 4. The bells (Canon)
 
-The golden bells keep their sprites, red cords, and highlight circles. In the code, the 7 mode bells hang in a row from the snow-covered ice arch over the peak. From left to right they are Decks, Summit, 5 MIN, 10 MIN, 15 MIN, Endless, and Team. The 11 decorative bells hang from four sagging red expedition ropes strung between the outer crags, with gold knots where the ropes are tied.
+The golden bells keep their sprites, red cords, and highlight circles. In the code, the 7 mode bells hang in a row from a crimson rope between two ice towers, tied once where it crosses the peak. From left to right they are Decks, Summit, 5 MIN, 10 MIN, 15 MIN, Endless, and Team (labelled Roster in the unreleased work on `main`). The 11 decorative bells hang from four sagging red expedition ropes strung between the outer crags, with gold knots where the ropes are tied.
 
 In the lore, earlier expeditions strung the lines and hung the bells to mark the different "currents", the rules for ascending the tower.
 
@@ -178,20 +178,21 @@ The hub art is built in `src/hub_art.rs`. Each row maps an element of the old Ch
 
 | Old tree element | Singing Berg version | Status in the code |
 | :--- | :--- | :--- |
-| Green tree trunk and branches | Asymmetric glacial massif: leaning horn-shaped main peak, left shoulder, right calved slab, back terrace, outer sea-stacks, and snow-covered ice arch with icicles | Built |
+| Green tree trunk and branches | Asymmetric glacial massif: leaning horn-shaped main peak, left shoulder, right calved slab, back terrace, outer sea-stacks, two inner ice towers, and icicles (the ice arch of v0.6.11 is gone on `main`) | Built |
 | Spires grow with study / milestones | New frozen spires appear as Yeti studies and hits milestones, growing the Berg and weighing it down | Built (`Save::spires()`, 0 to 6 spires in `src/hub_art.rs`) |
-| Golden bells on red cords from branches | 7 mode bells on the ice arch; 11 decorative bells on 4 sagging red rigging ropes (gold knots) between outer crags | Built |
+| Golden bells on red cords from branches | 7 mode bells on a rope between two ice towers; 11 decorative bells on 4 sagging red rigging ropes (gold knots) between outer crags | Built |
 | Central starry diamond portal | The Rift: frost-crusted diamond portal forming the bowl of a carved, glowing þ rune (stem at `x≈188`) | Built |
 | Stone-brick pedestals | Half-frozen ruin shelf: weathered masonry with drifted snow and icicles just above the waterline | Built |
 | Crimson ground | Dark abyssal waterline (row 229): snow-and-ice crust, ripples, a faint dithered submerged hull (the 90% below), and a broken reflection of the rune | Built |
 | Purple ruins backdrop | Midnight sky, S-curve aurora, two ridges of distant glacial mountains, snow pines, snowfall, and stars | Built |
 | Title screen: monolith, laser, rocks, ruins | Distant view of the Berg rising out of rolling fog under the stars | Built (`assets/title/*.svg`) |
-| Hidden endgame layer | The Submerged Shelf (the Dive): refusing the tower's final "judgment" lets Yeti dive below into the Submerged Tapestry (§7A) | Cutscene and Weave built (`Screen::Dive`, `Screen::Weave`: walk to her braid, draw the bow down at the bell at the keel to stay or up her braid to pull free; no prompt; Dive 3 captions, stay none, pull-free 3). Descent level not built |
+| Hidden endgame layer | The Submerged Shelf (the Dive): refusing the tower's final "judgment" lets Yeti dive below into the Submerged Tapestry (§7A) | Cutscene and Weave built (`Screen::Dive`, `Screen::Weave`: walk to her braid, draw the bow down at the bell at the keel to stay or up her braid to pull free; no prompt; Dive 3 captions, stay none, pull-free 3). Descent level, ending art and the all-pages trigger built in the unreleased work on `main` |
 | Waterline creeps up and hum deepens | Feedback as spires accumulate (`ceil(spires / 2)` px up to 3 px; `sound::Hum` deepens one semitone per spire) | Built |
 | Sleeping Elder (wakes when near) | Removed; replaced by the achievement wall at `(298, 178)` on the right ruin shelf. Its 9 medallions light from `Save::achievements()`; the Memory row fades when cards slip under | Built |
 | (new) Frozen logbook pages | 8 pages on the checkpoint ledges, thawed by Recalled cards, read at the CRT's Log | Built |
 | (new) Rime faces | The singer's face carved into the shaft at 100, 200 and 300 m; the eyes follow Yeti | Built |
 | (new) Frozen climbers | Earlier climbers frozen in the crevasse ice with piton, pennant and dark boots, one every 60 to 100 m, seeded per Current; plus the surveyor, barefoot with his closed logbook, fixed just above the 320 m ledge (§2B) | Built |
+| (new) Expedition roster | Ten portraits of the frozen climbers that clear of frost as study points rise (`plan.md` §8.8, option b). Numbered, never named; cosmetic only | Built in the unreleased work on `main` (`Screen::Roster`), replacing Team Setup; its fiction is Open |
 | Green-screen CRT terminal | Stays a green-screen terminal: the expedition's log machine | Canon; built |
 | Campfire | Expedition lantern at `(280, 184)` | Built |
 | Sap drips | Meltwater drips from the stone spouts (`melt_drip`) | Built |
@@ -220,7 +221,7 @@ Mythic hook (Canon): the Old Icelandic rune poem calls *þurs* "dweller in the c
 
 The logo is the glowing ice þorn wordmark: 256×128 in `src/title.rs` (title menu) and the 128×128 þ in `src/logo.rs` (window icon; `assets/logo.png` is its favicon export).
 
-Built: a deeply carved, glowing þ rune is cut into the main peak (the logo stem, `y≈64..225`, `x≈157..205`, touching the portal\). The Rift forms its bowl, and its reflection shimmers in the dark water below.
+Built: a deeply carved, glowing þ rune is cut into the main peak (the stem is `x` 184 to 193 and `y` 64 to 204, and both bars run into the portal's frame). The Rift forms its bowl, and its reflection shimmers in the dark water below.
 
 ## 7A. Endgame revelation: the Submerged Tapestry (Canon)
 
@@ -240,8 +241,10 @@ Beneath the dark water, the 90% Submerged Engine that looked like her prison hol
 
 - Each thread is one lived moment: a recalled flashcard, a fall survived, a piton driven into a ledge, a bell struck by an arrow in the cold.
 - Yeti's string braids her threads together in her outsider colors, foreign purple and crimson running warm through the six glacial blues.
-- The previous explorers' strings interweave with hers. Every charted Current (seed), every red rigging rope and golden bell on the arch, every tally mark and frozen logbook page was left by climbers who investigated the Berg before her. Their work holds up the ledges she climbed.
+- The previous explorers' strings interweave with hers. Every charted Current (seed), every red rigging rope and golden bell above the peak, every tally mark and frozen logbook page was left by climbers who investigated the Berg before her. Their work holds up the ledges she climbed.
 - The world beyond and the player form the widest warp of the weave. The knowledge traded through the decks (languages, science, history, math) comes from millions of human lives outside the Berg, carried in by the player who is studying and remembering on the other side of the screen.
+
+Built in the unreleased work on `main`: the way down is playable. After the cutscene Yeti descends 60 rows of ledges from row 0 to the keel, short of Energy, and each right answer there thaws a logbook page and feeds the Berg nothing (`Game::descent`). The Tapestry deepens with her: a few glacial-blue threads, then gold, crimson and cobalt braids, then seven colours knotted together with faces in the weft. The six-tone palette holds above the waterline only (§8).
 
 ### 3. Good ending: Matterness (staying in the weave)
 
@@ -251,6 +254,8 @@ She is the arrow, the bow, and the archer within something larger than herself. 
 
 The cost (Proposed, name option (d) in §2A): staying means she never gets her name back. She stays "Yeti", the surveyor's word (§2B), for good. The good ending is not a reward; it is a choice to live without the verdict and without the name. That cost is what makes it a choice and not a prize.
 
+Ending art, built in the unreleased work on `main`: the Tapestry lights from the bell upward, the view rises to the waterline, and motes leave the threads and turn to ice as they cross it.
+
 ### 4. Bad ending: hetelic severance (the unweaving and the new Berg)
 
 If Yeti rejects the Tapestry, demanding to exist purely for herself and pulling her purple-and-crimson string out of the weave so she can leave the iceberg behind, the tension that holds the pattern together snaps.
@@ -259,6 +264,8 @@ If Yeti rejects the Tapestry, demanding to exist purely for herself and pulling 
 - The drowning. Yeti escapes the collapsing ice into the open ocean, untethered from the explorers, the player, and the fabric that gave her direction. Alone in the freezing abyssal water, she drowns.
 - The new Berg. In the cold dark, preservation without healing takes hold one last time. Her isolated soul freezes around the hollow void where her severed thread used to be, crystallizing into a new Singing Berg that rises to the surface, humming in stasis and waiting for the next climber.
 - The temptation (Canon, 2026-12-05, with the singer's motive in §2A): she does not pull free out of plain selfishness. The singer offers her name back as frost glyphs beside the braid, the only thing anyone has ever offered to return to her (§2A, option (d)), because Yeti pulling free would prove the singer right. Her rationalization is the singer's own: "I kept what was mine." The bad ending should look like the reasonable choice right up until it isn't.
+
+Ending art, built in the unreleased work on `main`: the threads go dark, the Berg cracks, breaks into seven pieces and sinks, and in the open water after it the rime closes round her.
 
 ### 5. The aim: how the choice is made
 
@@ -279,16 +286,16 @@ Captions (Canon, built 2026-12-05): the Dive has three ("Most of the Berg was al
 
 The choice should leave a mark, or it isn't a choice. Study data (boxes, bests, spires) is never touched. One small permanent change in the hub is enough, kept as one byte in the save:
 
-- After the first stay (Canon, 2026-12-05): Yeti's hair turns back to brown. The frost took its colour on the crossing (§2A) and the Berg's stasis kept it ice-cold; staying breaks the stasis, and the first thing that changes is the last thing that did. Not built yet. Note: the intro paints her pre-frost hair in dark slate (`intro_art::before_the_berg`), so building this mark should give the intro the same brown.
-- After the first pull-free (Proposed, unchanged): the rime faces at 100, 200 and 300 m grow slate horns. The next singer has her face.
+- After the first stay (Canon, 2026-12-05): Yeti's hair turns back to brown. The frost took its colour on the crossing (§2A) and the Berg's stasis kept it ice-cold; staying breaks the stasis, and the first thing that changes is the last thing that did. Built in the unreleased work on `main`: `MARK_STAYED`, `yeti::thawed_hair`, everywhere she appears after the choice. The intro's hair before the frost is now the same brown (`yeti::HAIR_BROWN`).
+- After the first pull-free (Proposed, unchanged): the rime faces at 100, 200 and 300 m grow slate horns. The next singer has her face. Built in the unreleased work on `main` (`MARK_PULLED`, `build_horned_rime_face_pixels`); still Proposed until the author confirms it.
 - The Dive stays repeatable, but the hub keeps the first choice. A later choice can add the other mark; nothing is ever erased.
 
-This revises the built "no save change" decision (`plan.md` Decisions taken), so it needs the author's call.
+The author has reversed the old "no save change" decision (`plan.md`, Decisions taken): the choice leaves a mark. Built in the unreleased work on `main` as one save field, `mark`. The released v0.6.11 still saves nothing.
 
 ## 8. Tone and art direction
 
 - Mood: still and cold, beautiful but uneasy. Stark rather than lush. Lonely and patient, with a slow horror that is only implied. In the Dive that gives way either to quiet awe when the shared Tapestry comes into view (good ending) or to the cold dread of total collapse and a reborn cycle (bad ending).
-- Berg palette (locked, built): six glacial tones, `#8CFBFF` (frost spark), `#24E1FF`, `#09B0E0`, `#0773B3`, `#0F3A73`, and `#211C2E` (void sky and water). Outline `#161221`, slate-blue stone. Gold (bells, knots) and crimson (ropes, cords) are the Berg's only warm accents, so interactive elements read at a glance.
+- Berg palette (locked, built): six glacial tones, `#8CFBFF` (frost spark), `#24E1FF`, `#09B0E0`, `#0773B3`, `#0F3A73`, and `#211C2E` (void sky and water). Outline `#161221`, slate-blue stone. Gold (bells, knots) and crimson (ropes, cords) are the Berg's only warm accents, so interactive elements read at a glance. Below the waterline the Tapestry has its own seven thread colours (in the unreleased work on `main`; not yet confirmed as Canon).
 - Yeti's outsider palette: purple robe and red boots, deliberately foreign against the Berg's locked glacial tones. Ice-cold hair (taken by frost on the crossing). Horns and bow in slate stone (`STONE_HI`/`STONE_MID`/`STONE_DARK` in `src/yeti.rs`): cliff rock, not ice, so even her neutral tones belong to somewhere else.
 - The singer: never drawn as a figure. It shows only as the hum, the submerged hull and the rime faces. Keep the faces stony and patient, not monstrous.
 - Pixel rules: crisp 1-px outlines, hard edges, no anti-aliasing, Bayer-dithered shading, nearest-neighbour scaling, 480×270 hub canvas.
@@ -304,20 +311,21 @@ The Berg's hum is the singer (§2A) singing. On the tip it is a quiet, steady to
 
 - Track: `assets/music/RestYouSingingGiant.mp3` in `~/thorn` (8:45, stereo, 256 kb/s, -12.7 LUFS). Rendered by `~/obsidian/me/Thorn/make_hum.sh` from "The Winter Cold" by Rest You Sleeping Giant.
 - In the fiction it is what Yeti heard from the cliffs and followed across the shelf: kin, slowed and drowned. The deep slowed chords are the giant under the water. The faint octave-up layer that drifts in and out is a voice that remembers being a *þurs* on the cliffs. The slow filter sweeps are the dark water opening and closing over it.
-- Use (Canon, built on web): it plays in the **introduction cutscene** (`Screen::Intro`), the first thing the player sees: Yeti on the cliffs hears the song, follows it across the frozen shelf, and is stranded on the tip. What the cutscene shows beyond the song is Proposed (it follows §2A "Why she came"). On the tip the song stays the synthesized hum, and the Dive stays silent. `web/bridge.js` streams it from an `<audio>` element on web only; desktop stays silent so quad-snd never decodes it. Never caption or name it in game.
+- Use (Canon, built on web): it plays in the **introduction cutscene** (`Screen::Intro`), the first thing the player sees: Yeti on the cliffs hears the song, follows it across the frozen shelf, and is stranded on the tip. What the cutscene shows beyond the song is Proposed (it follows §2A "Why she came"). On the tip the song stays the synthesized hum, and the Dive stays silent (not true in the code yet: the Dive and the Weave still play the muffled run music; only the descent is silent). `web/bridge.js` streams it from an `<audio>` element on web only; desktop stays silent so quad-snd never decodes it. Never caption or name it in game.
 - Licence: cleared by the author (2026-11-25). The track ships in the repo from 0.6.3.
 
 ## 9. Open questions
 
 - Yeti's origin: answered at its core (§2A, Canon: a *þurs*, a cliff-dweller). Slate-stone horns and the singer are Canon. Proposed answers in §2A for her frost-taken hair, the name "Yeti", her lost true name, and her gear. Still Open: where the purple robe came from. The name option is (d), the name as the price of the ending (Canon, 2026-12-05).
 - Why the Berg wants knowledge: resolved at the narrative level by §7A (it braids traded memories, charted currents, and the player's real-world study into the Submerged Tapestry), and what the Berg is is answered by the singer (§2A, Canon): a drowned *þurs*, not a machine.
-- Right station replacement: answered. The right shelf splits at hub x 330: the achievement wall (E opens Records; Team Setup stays on bell 6 and the title menu) and the CRT (E opens the Log).
-- The final judgment and the Dive: the revelation is canon (§7A: the Submerged Tapestry of Yeti, the previous explorers, and the player/world). The trigger is built: Summit top, then the Dive button on Results (option B in `plan.md` §6), as a 28 s cutscene. After the cutscene the Weave is playable: Yeti walks to her braid, then stays (good ending, §7A.3) or pulls her thread free (bad ending, §7A.4); the endings are dialogue only, and the Dive is repeatable after every Summit top with no save change. Still Open: a playable descent, ending art, the option C trigger (all pages thawed), and the save byte for the marks (§7A.6). The bow aim is built (§7A.5). The stay mark is decided: her hair turns back to brown.
+- Right station replacement: answered. The right shelf splits at hub x 330: the achievement wall (E opens Records; Team Setup, the Roster in the unreleased work on `main`, stays on bell 6 and the title menu) and the CRT (E opens the Log).
+- The final judgment and the Dive: the revelation is canon (§7A: the Submerged Tapestry of Yeti, the previous explorers, and the player/world). The trigger is built: Summit top, then the Dive button on Results (option B in `plan.md` §6), as a 28 s cutscene. After the cutscene the Weave is playable: Yeti walks to her braid, then stays (good ending, §7A.3) or pulls her thread free (bad ending, §7A.4); in the released v0.6.11 the endings are dialogue only, and the Dive is repeatable after every Summit top with no save change. The bow aim is built (§7A.5). Built in the unreleased work on `main`, none of it confirmed here yet except the stay mark (Canon, §7A.6): a playable descent between the cutscene and the Weave, ending art, the option C trigger (all pages thawed, followed from the Log) next to option B, and the save field for both marks.
+- The roster (Open, `plan.md` §8.8): option (b), the expedition roster, is built in the unreleased work on `main` with numbers in place of names. Still Open: whether the frozen climbers are ever named. `plan.md` recommends never, and §2B keeps the surveyor unnamed.
 - The surveyor (§2B, Proposed): built on 2026-12-05. The even pages are one writer's, and he sits barefoot just above the 320 m ledge. Still to confirm: whether both become Canon.
 - Time of day: does the tip stay starlit under the aurora forever, or does the light shift?
 
 ## 10. AI image-prompt template
 
-> 16-bit pixel art, 480×270, side view. An asymmetric glacial iceberg massif with a leaning horn-like peak rising from dark, still abyssal water under a night sky with an S-curve aurora. A snow-covered natural ice arch with icicles carries golden bells; sagging red expedition ropes between outer crags hold more bells. A glowing carved þ rune is cut into the ice, its bowl a dark diamond-shaped rift with faint stars inside. The faint silhouette of the submerged hull shows beneath the waterline, with the rune reflected in the water. A half-frozen stone ruin shelf just above the waterline holds a small lantern and a green-screen terminal. Standing on the shelf is Yeti, a lone climber in a purple robe and red boots with ice-cold hair, a curved slate-stone bow on her back, and slate-stone horns. Palette for the Berg strictly #8CFBFF #24E1FF #09B0E0 #0773B3 #0F3A73 #211C2E, plus gold and crimson accents; Yeti's purple robe and red boots stand out as foreign colors, and her grey stone horns read as rock against the ice. 1-px dark outlines, hard edges, no anti-aliasing, Bayer-dithered shading. Quiet, still, slightly ominous.
+> 16-bit pixel art, 480×270, side view. An asymmetric glacial iceberg massif with a leaning horn-like peak rising from dark, still abyssal water under a night sky with an S-curve aurora. A crimson rope strung between two ice towers, tied once at the peak, carries golden bells; sagging red expedition ropes between outer crags hold more bells. A glowing carved þ rune is cut into the ice, its bowl a dark diamond-shaped rift with faint stars inside. The faint silhouette of the submerged hull shows beneath the waterline, with the rune reflected in the water. A half-frozen stone ruin shelf just above the waterline holds a small lantern and a green-screen terminal. Standing on the shelf is Yeti, a lone climber in a purple robe and red boots with ice-cold hair, a curved slate-stone bow on her back, and slate-stone horns. Palette for the Berg strictly #8CFBFF #24E1FF #09B0E0 #0773B3 #0F3A73 #211C2E, plus gold and crimson accents; Yeti's purple robe and red boots stand out as foreign colors, and her grey stone horns read as rock against the ice. 1-px dark outlines, hard edges, no anti-aliasing, Bayer-dithered shading. Quiet, still, slightly ominous.
 
 Add `{N} additional crystalline spires` and `waterline {higher / closer to the ledge}` to show later progression states.

@@ -1,14 +1,15 @@
 # Chiming Tree → Singing Berg: implementation map
 
-Slices 1 and 2 are **done**. Slice 3 (the Dive) is **partly done**: the
-cutscene exists, the playable part does not. Work in thin slices: each slice
+Slices 1 to 6 are **done and released** (v0.6.11). The rest of slice 3 (the
+descent, ending art, option C and the mark), the roster and a new hub drawing
+are **built on `main` but not released**. Work in thin slices: each slice
 should build, pass the tests, and look right in the browser before the next
 one starts. The author's live plan is `~/obsidian/me/Thorn/plan.md`.
 
 ## Slice 1: reskin the hub (DONE, 0.5.0 to 0.6.0)
 
-- The ice palette (`ICE_*` constants), the glacial massif, the ice arch with
-  the 7 primary bells, 4 rigging ropes with 11 decorative bells, the carved þ
+- The ice palette (`ICE_*` constants), the glacial massif, the 7 primary bells
+  (on an ice arch until v0.6.11, on a crimson rope on `main`), 4 rigging ropes with 11 decorative bells, the carved þ
   rune with the portal as its bowl, dark water with the submerged hull and
   the rune's reflection, the frosted ruin shelf, the aurora, ridges, pines and
   snow.
@@ -26,20 +27,30 @@ one starts. The author's live plan is `~/obsidian/me/Thorn/plan.md`.
 - `sound::Hum`: a synthesized 8 s loop, one semitone lower per spire, hub only.
 - No UI text explains any of it (Lore §3).
 
-## Slice 3: the Dive (PLAYABLE CHOICE DONE, 0.6.2 and 0.6.5)
+## Slice 3: the Dive (CHOICE RELEASED, 0.6.2 to 0.6.10; THE REST BUILT, UNRELEASED)
 
 Built: `Screen::Dive(f32)`, a 28 s cutscene (`DIVE_SECS`), offered as a
 **Dive** button on Results after a Summit top. The camera sinks
-(`dive_sink`), `deep` and `tapestry` fade in, six captions play
+(`dive_sink`), `deep` and `tapestry` fade in, three captions play
 (`dive_line`). 0.6.5: it ends in `Screen::Weave(Box<Weave>)`: Yeti walks
 deep row `WEAVE_ROW = 110` (clamped by `hub_art::hull_inner`) to her braid
-(`hub_art::braid_x`). There S/Down (or a lower-half tap) stays: good ending,
-Lore §7A.3. W/Up (or an upper-half tap) pulls free: bad ending, §7A.4 (the
-threads fade, the hull shakes, she rises). `ending_line(good, e)`,
-`ENDING_SECS = 26`, then the hub. Repeatable; no save field (owner's choice).
-Shared drawing: `draw_deep`, `draw_letterbox_caption`.
+(`hub_art::braid_x`). 0.6.10: the choice is made with the bow (Lore §7A.5).
+Hold S/Down (or the lower half) to draw at the sunken bell and release to
+stay: good ending, Lore §7A.3. Hold W/Up (or the upper half) to draw along
+the braid and release to pull free: bad ending, §7A.4. `ending_line(good, e)`
+(staying has no lines), `ENDING_SECS = 26`, then the hub. Repeatable. Shared
+drawing: `draw_deep`, `draw_letterbox_caption`.
 
-Still open: a playable descent level, ending art, trigger option C.
+On `main`, unreleased (details in `codebase.md`):
+
+- The descent between the cutscene and the Weave (`plan.md` §6, reversed
+  descent): `Tower::descent`, `Game::descent`, `App::start_descent`.
+- The full-spectrum Tapestry in three depth bands, her name in frost glyphs,
+  and art for both endings.
+- Trigger option C next to option B: `Save::all_pages_thawed`, `CURRENT -60`
+  in the Log and on the CRT ticker.
+- The mark (Lore §7A.6): save key `mark`, brown hair, horned rime faces. This
+  replaces the earlier "no save field" decision (`plan.md`, Decisions taken).
 
 ## Slice 4: lore features (DONE, 0.6.3)
 
@@ -57,7 +68,7 @@ Still open: a playable descent level, ending art, trigger option C.
 
 ## Slice 5: the introduction (DONE, 0.6.5 to 0.6.9)
 
-`Screen::Intro(f32)`: 8 lines (`intro_line`, Proposed wording from Lore
+`Screen::Intro(f32)`: 7 lines (`intro_line`, Proposed wording from Lore
 §2A) over `INTRO_SECS = 37`, skippable after 1 s, played on PLAY when
 `intro_replay` says so, then the tutorial. Art in `src/intro_art.rs`
 (0.6.9): cliffs, the shelf crossing, the crack, song rings, Yeti's hair
@@ -80,10 +91,12 @@ on tap in the Log, and the CRT ticker printing each thawed page.
 ## Other open work (from `plan.md`)
 
 - Tune the spire milestones and the hum level (`plan.md` §4.2, §4.3).
-- The Team lineup has no fiction yet (§8.8): cut it, make it the expedition
-  roster, or move it to Settings.
+- The roster (§8.8): option (b), the expedition roster, is built on `main` with
+  numbers for names. Whether the climbers get names or any text is Open.
+- The Dive and the Weave still play the muffled run music, against Lore §8A.
 
 ## Out of scope unless asked
 
-- The title screen (author's SVGs in `assets/title/`).
+- The title screen (author's SVGs in `assets/title/`, last redrawn on
+  2026-12-26).
 - The quiz rules and deck formats.

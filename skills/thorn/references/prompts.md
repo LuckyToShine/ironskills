@@ -46,8 +46,8 @@ When a prompt splits work between agents:
 2. State exact file paths. For Android handoffs, check paths under `/storage/emulated/0/` (for example `$S/thorn-hub.html`).
 3. Keep scope tight. Name the exact files to edit and the files to leave alone (`web/thorn.wasm`, `web/gl.js`, `web/audio.js`, `assets/title/*.svg`).
 4. Separate static art from runtime layers. Keep Yeti out of `bg_ruins` and `berg_and_shelf` so the runtime player sprite draws cleanly on top.
-5. Enforce the locked palette constants (`ICE_VOID`, `ICE_SHADOW`, `ICE_MID`, `ICE_BRIGHT`, `ICE_HI`, `ICE_SPARK`, `OUTLINE`, `SKY_VOID`, `RUIN_1..3`, `STONE_DARK/MID/HI/RIM`, `GOLD_*`, `CRIMSON_*`, `ROBE_*`, `CRT_GLOW`). Do not introduce stray hex colors or smooth gradients.
-6. Check bell rigging rules whenever editing the hub. Every primary and decorative bell cord must start directly on solid ice or a crimson rigging rope anchored with gold knots, with no floating gaps.
+5. Enforce the locked palette constants (`ICE_VOID`, `ICE_SHADOW`, `ICE_MID`, `ICE_BRIGHT`, `ICE_HI`, `ICE_SPARK`, `OUTLINE`, `SKY_VOID`, `RUIN_1`, `RUIN_2`, `STONE_DARK/MID/HI/RIM`, `GOLD_*`, `CRIMSON_*`, `ROBE_*`, `CRT_GLOW`). Use `TAPESTRY_*` below the waterline only. Do not introduce stray hex colors or smooth gradients.
+6. Check bell rigging rules whenever editing the hub. Every bell cord must start on a crimson pixel of its rope, never directly on ice. Primary bells use `BELL_LINE` and decorative bells use `ROPES`. Every rope end has a gold knot on ice.
 7. Keep hard lore bans inside the prompt: no plants, vines, leaves, sap, spores, or fire motifs (existing distant snow pines stay); no ScourgeBringer names, characters, beats, or look; no UI text explaining spires, water rise, hum, or the singer.
 8. Include a `<stop_condition>` so the agent runs checks, reports changed files and constants, and waits before bumping versions, tagging, or running `publish.sh`.
 
@@ -56,11 +56,11 @@ When a prompt splits work between agents:
 Remind the agent to inspect and sync both `src/hub_art.rs` and `src/screens.rs`:
 
 - Grid size: `W = 480`, `H = 270`, nearest-neighbor scaling.
-- `PRIMARY_BELLS` screen order left to right: `5` (Decks), `0` (Summit), `1` (5 min), `2` (10 min), `3` (15 min), `4` (Endless), `6` (Team), at least `30 px` apart in `x`.
+- `PRIMARY_BELLS` screen order left to right: `5` (Decks), `0` (Summit), `1` (5 min), `2` (10 min), `3` (15 min), `4` (Endless), `6` (Roster), at least `30 px` apart in `x`.
 - Floor heights (`hub_player_feet`): `y = 212` for `x <= 236`, `y = 228` for `236 < x < 256`, `y = 208` for `x >= 256`.
 - Waterline: `WATERLINE = 229`, rising `ceil(spires / 2)` px (max `3 px`).
 - Rift portal: `(240, 122)`, click rect `(210, 92, 60, 60)`.
-- Carved thorn rune (`in_rune`): stem `x 184..=193`, `y 64..=204`; bars `y 94..=101` and `y 144..=151`.
+- Carved thorn rune (`in_rune`): stem `x 184..=193`, `y 64..=204`, with slanted ends; bars `y 94..=101` and `y 144..=151` at the stem, then bending in to the Rift's frame.
 - Stations: altar `(138, 184, 40, 32)`, lantern `(280, 184)`, wall `(298, 178)` click `(296, 172, 34, 40)`, CRT `(336, 186)` click `(330, 172, 38, 40)` ticker `(349, 182)`, meltwater drips `(163, 217)` and `(261, 213)`.
 - Tallies (`draw_tallies`): left ruin block, capped at `50`.
 - Rewrite affected tests when art changes on purpose. Never delete them.

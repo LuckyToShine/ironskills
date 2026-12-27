@@ -10,7 +10,7 @@ and the hub drawing contract.
 | Source | Target | Form |
 |---|---|---|
 | Static prop, background layer | `hub_art.rs` or `tower_art.rs` | `build_*_pixels() -> PixelCanvas` |
-| Looping prop animation (lantern, drip, pennant) | `hub_art.rs` | `[Texture2D; N]` field, frames from `build_*_frames()` |
+| Looping prop animation (lantern, drip, CRT) | `hub_art.rs` | `[Texture2D; N]` field, frames from `build_*_frames()` |
 | Character pose or cycle | `yeti.rs` | sheet of equal cells, one row per pose |
 | Large painted scene (title-style) | `assets/<scene>/*.svg` + loader | pixel SVG, one `<path>` per colour (see "Title scene" in `codebase.md`) |
 | Cutscene (Dive-style) | `screens.rs` state + `hub_art` layers | layers + timeline, not video frames |
@@ -41,8 +41,9 @@ Sizes on the grid:
 Every pixel must map to a named constant. No new hex values.
 
 - Ice and sky: `ICE_VOID`, `ICE_SHADOW`, `ICE_MID`, `ICE_BRIGHT`, `ICE_HI`,
-  `ICE_SPARK`, `OUTLINE`, `RUIN_1..3`, `SKY_VOID`.
+  `ICE_SPARK`, `OUTLINE`, `RUIN_1`, `RUIN_2`, `SKY_VOID`.
 - Stone: `STONE_DARK/MID/HI/RIM`.
+- Below the waterline only: `TAPESTRY_*`.
 - Warm accents only: `GOLD_*`, `CRIMSON_*`, `ROBE_*`, `CRT_GLOW`, private
   `WOOD_*`, `SKIN`.
 - Transparent: `[0, 0, 0, 0]`.
