@@ -1,0 +1,28 @@
+{
+  "skill": "hyperbloom",
+  "cases": [
+    {"id":1,"prompt":"Put an ink bloom transition between scene 1 and scene 2 of my HyperFrames film.","should_trigger":true},
+    {"id":2,"prompt":"Render my HyperFrames film in 4K now.","should_trigger":false},
+    {"id":3,"prompt":"Use hyperbloom for all the seams in this edit, no two in a row the same.","should_trigger":true},
+    {"id":4,"prompt":"Add a crossfade between two clips with ffmpeg.","should_trigger":false},
+    {"id":5,"prompt":"Add the whip ink slash at 4.5 seconds, it has to move left like the rest of the film","should_trigger":true},
+    {"id":6,"prompt":"Make the page transitions on my portfolio site smoother.","should_trigger":false},
+    {"id":7,"prompt":"Ponle una transición de glitch CRT de Hyperbloom entre estas dos escenas.","should_trigger":true},
+    {"id":8,"prompt":"Color grade this clip in DaVinci Resolve to look warmer.","should_trigger":false},
+    {"id":9,"prompt":"How do I install Hyperbloom.drfx in DaVinci Resolve?","should_trigger":true},
+    {"id":10,"prompt":"Cut these clips to the beat of a song.","should_trigger":false},
+    {"id":11,"prompt":"I get a white flash during my brush slash seam in HyperFrames","should_trigger":true},
+    {"id":12,"prompt":"Design an ink splash logo for my channel.","should_trigger":false},
+    {"id":13,"prompt":"Seam Gate fails with zero-overlap on my hyperbloom seams, is that a real problem?","should_trigger":true},
+    {"id":14,"prompt":"Hazme una presentación con transiciones bonitas para Geografía.","should_trigger":false},
+    {"id":15,"prompt":"Reveal the title out of halftone dots with halftone-block-reveal.","should_trigger":true},
+    {"id":16,"prompt":"Which transition plugins should I buy for Premiere Pro?","should_trigger":false},
+    {"id":17,"prompt":"Export the hyperbloom overlays for CapCut in 9:16, dry run first.","should_trigger":true},
+    {"id":18,"prompt":"Write a shader that simulates water in WebGL.","should_trigger":false},
+    {"id":19,"prompt":"Quiero la misma mancha de tinta que ayer, era la semilla 12.","should_trigger":true},
+    {"id":20,"prompt":"Fix the audio sync on this HyperFrames composition.","should_trigger":false},
+    {"id":21,"prompt":"Add a ninth preset to the hyperbloom repo and make verify-pack pass.","should_trigger":true},
+    {"id":22,"prompt":"Draw a pixel art splash screen at 480x270.","should_trigger":false},
+    {"id":23,"prompt":"Change the default edgeThickness of radial-ink-bloom in the pack manifest.","should_trigger":true}
+  ]
+}

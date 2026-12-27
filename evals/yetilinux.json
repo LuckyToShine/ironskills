@@ -1,0 +1,27 @@
+{
+  "skill": "yetilinux",
+  "cases": [
+    {"id":1,"prompt":"Add a page for a sixth tool to the Yeti Linux site.","should_trigger":true},
+    {"id":2,"prompt":"Fix the crash in yetireport when I open the GPU page.","should_trigger":false},
+    {"id":3,"prompt":"Cambia el texto del hero en la página de Yeti Linux.","should_trigger":true},
+    {"id":4,"prompt":"Add a language option to yetiwelcome's window.","should_trigger":false},
+    {"id":5,"prompt":"The menu on the Yeti Linux website doesn't close on my phone","should_trigger":true},
+    {"id":6,"prompt":"Build the Yeti Linux ISO and boot it in a VM.","should_trigger":false},
+    {"id":7,"prompt":"Update the yetistick page with the new screenshots.","should_trigger":true},
+    {"id":8,"prompt":"Haz la matriz FODA de Yeti Linux para la clase de Administración.","should_trigger":false},
+    {"id":9,"prompt":"Agrega una entrada al blog de la página de Yeti Linux sobre el laboratorio de la escuela.","should_trigger":true},
+    {"id":10,"prompt":"Make slides that pitch Yeti Linux to the principal.","should_trigger":false},
+    {"id":11,"prompt":"Is the canonical URL on the yetilinux home page right?","should_trigger":true},
+    {"id":12,"prompt":"Build a landing page for my photography business.","should_trigger":false},
+    {"id":13,"prompt":"The Guava text on white is hard to read on the Yeti Linux site, fix the contrast","should_trigger":true},
+    {"id":14,"prompt":"Turn on the firewall in my NixOS config.","should_trigger":false},
+    {"id":15,"prompt":"Make the comparison section of the Yeti Linux page shorter.","should_trigger":true},
+    {"id":16,"prompt":"Write a CSS grid example for a gallery.","should_trigger":false},
+    {"id":17,"prompt":"Revisa que ningún enlace esté roto en el sitio de Yeti Linux antes de publicarlo.","should_trigger":true},
+    {"id":18,"prompt":"Block tiktok.com on the lab computers with yetinanny.","should_trigger":false},
+    {"id":19,"prompt":"Does the contact form on luckytoshine.github.io/yetilinux actually send anything?","should_trigger":true},
+    {"id":20,"prompt":"Enable GitHub Pages on my czyeru repo.","should_trigger":false},
+    {"id":21,"prompt":"Add an English version of the Yeti Linux home page.","should_trigger":true},
+    {"id":22,"prompt":"Escribe un ensayo sobre el software libre en las escuelas.","should_trigger":false}
+  ]
+}

@@ -1,6 +1,6 @@
 # ironskills
 
-Eight small skills for Claude Code and other agents that read `SKILL.md` files.
+Thirteen small skills for Claude Code and other agents that read `SKILL.md` files.
 
 | Skill | Use it for |
 | --- | --- |
@@ -12,6 +12,11 @@ Eight small skills for Claude Code and other agents that read `SKILL.md` files.
 | [radiant](skills/radiant/SKILL.md) | Writing XML prompts for Claude Code and `agy` for ULTRAKILL video edits built with HyperFrames |
 | [pixl](skills/pixl/SKILL.md) | Designing and reviewing low-resolution pixel art |
 | [thorn](skills/thorn/SKILL.md) | Working on THORN, a study platformer written in Rust |
+| [takt](skills/takt/SKILL.md) | Cutting clips to the beat of a song for HyperFrames with [`takt`](https://github.com/LuckyToShine/takt) |
+| [hyperbloom](skills/hyperbloom/SKILL.md) | Adding seeded ink, glitch and whip transitions from [Hyperbloom](https://github.com/LuckyToShine/hyperbloom) |
+| [czyeru](skills/czyeru/SKILL.md) | Writing, building and releasing the [czyeru](https://github.com/LuckyToShine/czyeru) patches for Morphe |
+| [yetilinux](skills/yetilinux/SKILL.md) | Editing the [Yeti Linux website](https://github.com/LuckyToShine/yetilinux) |
+| [yeti-apps](skills/yeti-apps/SKILL.md) | Building, translating and packaging the five Yeti Linux desktop tools |
 
 ## Install
 
