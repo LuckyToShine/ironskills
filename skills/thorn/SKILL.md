@@ -17,8 +17,8 @@ there first for any `*.md` note; only `CHANGELOG.md`, `README.md` and
 `assets/README.md` belong in the repo. This skill's source is
 `~/ironskills/skills/thorn/`; the vault's `Skills/thorn/` is a copy.
 
-**Three states. Always say which one you mean:** released (v0.7.0), on
-`main` but unreleased (the polish pass in `references/status.md`), or planned.
+**Three states. Always say which one you mean:** released (v0.7.1), on
+`main` but unreleased (nothing right now), or planned.
 
 **Planned, not built:** tuning the spire milestones and the hum level, the
 waterline past 3 px, and whether the ten roster climbers get names.
@@ -35,10 +35,9 @@ waterline past 3 px, and whether the ten roster climbers get names.
 | `references/prompts.md` | Writing prompts for coding or art agents. |
 | `references/berg-redesign.md` | What is done, slice by slice, and what is open. |
 
-## Snapshot (v0.7.0, 2026-12-27)
+## Snapshot (v0.7.1, 2026-12-27)
 
-- **Core loop:** pick deck → pick mode in the hub → step into the Rift (on `main`:
-  jump under it) →
+- **Core loop:** pick deck → pick mode in the hub → jump under the Rift →
   climb → press Q for the quiz (it pauses the game) → refill → Results.
   After a Summit top, Results offers **Dive**: a 28 s cutscene, the playable
   descent to the keel, the Weave, where Yeti picks an ending
@@ -58,8 +57,7 @@ waterline past 3 px, and whether the ten roster climbers get names.
   boots are the foreign colours. Nearest-neighbour, 1 tile = 1 m = 16 px.
 - **No skill tree, no XP, no stat upgrades.** Progress comes only from study
   (Leitner boxes) and records (bests). Spires and achievements are derived
-  from those, never stored. Stored story progress is the logbook pages and,
-  on `main`, the Weave's `mark`.
+  from those, never stored. Stored story progress is the logbook pages and the Weave's `mark`.
 - **Hosting:** GitHub Pages at `luckytoshine.github.io/thorn-play` (public,
   built files only). The source repo `LuckyToShine/thorn` is private.
 

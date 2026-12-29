@@ -1,9 +1,9 @@
 # THORN status and Berg summary
 
-Checked against `main` on 2026-12-27. The last release is v0.7.0
+Checked against `main` on 2026-12-27. The last release is v0.7.1
 (2026-12-27).
 
-## On `main`, unreleased (after v0.7.0)
+## Released in v0.7.1
 
 - Web: the deck loader and the typed-answer field use the terminal look; a
   deck file can be dropped on the dialog. The Android keyboard no longer
@@ -17,7 +17,12 @@ Checked against `main` on 2026-12-27. The last release is v0.7.0
   the Current is charted at the altar; Back is a top-left arrow chip.
 - Mastery bars on Decks and Loaded; box, answer and explanation for each
   missed card on Results; explanations in the quiz are no longer cut at 3
-  lines. No save changes.
+  lines.
+- The cdu patch (15 channels): progress Export/Import, `seen_spires` in the
+  save, locked unreadable saves, more deck formats and math, forgiving typed
+  answers, six example decks, a loading and failure screen, offline play
+  (`web/sw.js`, https only), the run music outside the wasm, sideways camera
+  on narrow screens, and the real safe area for touch pads.
 
 ## Released in v0.7.0
 

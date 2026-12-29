@@ -1,6 +1,6 @@
 # Gameplay: what is built
 
-Released: v0.7.0.
+Released: v0.7.1.
 
 All numbers are from the source. Units: 1 tile = 1 m = 16 px. The world is
 y-up (row 0 is the floor).
@@ -52,8 +52,8 @@ The physics runs at a fixed 60 Hz. The hitbox is 0.75 × 1.375 tiles.
 - Correct answer: +25, plus a streak bonus of +5 per extra correct answer in
   a row (bonus capped at +25). Wrong answer: +0, and the streak resets.
 - **Bell ledges (0.6.5):** `game::bell_band(seed, k)` hangs a bell on about
-  1 in 3 checkpoint ledges (right end, bands 0 to 7, up to 320 m). Standing
-  there strikes it once per run and opens the quiz as an offer
+  1 in 3 checkpoint ledges (right end, bands 0 to 7, up to 320 m). Passing
+  in front of the bell strikes it once per run and opens the quiz as an offer
   (`QuizPanel::open_offer`): only Box 1 cards (normal picks if none), and
   each right answer pays its gain twice.
 - HUD (0.7.0 layout): one bar along the top with the height, the best and
@@ -126,24 +126,33 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
 - Formats: `.txt` (`Q:` with `*` for correct, `-` for wrong, `=` for typed
   answers separated by `|`, plus `q :: a` and tab shortcuts), `.xml`
   (`<deck><q type="choice|typed">`), `.csv`/`.tsv` (term, definition, and an
-  optional "typed" column; Quizlet exports work). Math markup is supported, plus plain notation:
+  optional "typed" column; Quizlet exports work). Since 0.7.1: `.csv` may use `;`
+  between columns, `.txt` also takes `1. question` / `a) option` / `Answer: b`
+  (or `Respuesta: b`) and Anki's "Notes in Plain Text" export, and exact
+  repeats are skipped. Math markup is supported, plus plain notation:
   `(a)/(b)`, `x^(n+1)`, `F_(net)`, `raiz(x)`, `raiz n de (x)`, `lim (x->a)`, `->`.
 - **Explanations (0.6.1):** `E:` lines in `.txt` (`<explanation>` in `.xml`, an
   optional column in `.csv`/`.tsv`). On a wrong answer, the Explanation
   button or `E` shows it (pausing the feedback timer), or "No Explanation."
-  for 2 s. Unreleased: the panel picks the largest font that shows the whole
-  explanation; only the smallest font may cut it. After an answer the title
+  for 2 s. Since 0.7.1: the panel picks the largest font that shows the whole
+  explanation, and it scrolls if even the smallest does not. The feedback then
+  waits for a tap. Answers and "next" wait 0.3 s. After an answer the title
   row shows `BOX n/5`.
-- **Mastery (unreleased):** `quiz::mastery(&boxes)` = Σ(box − 1) / (4 × cards)
+- **Typed answers (0.7.1):** `quiz::check_typed_in` ignores case, accents
+  (`ñ` stays its own letter), one final punctuation mark and quote style;
+  numbers match by value (`3,14` = `3.14`). A missing accent is refused when
+  the typed text answers another card.
+- **Mastery (0.7.1):** `quiz::mastery(&boxes)` = Σ(box − 1) / (4 × cards)
   in whole percent, plus the share in Box 5. Ten segments beside each deck on
   Decks and Loaded: gold for Box 5, frost for the rest. Derived, never saved.
 - A missed card shows "Slipped under"; a right answer to a Box 1 card shows
   "Recalled! +energy" (others "Correct! +energy"). Results is a green CRT
   printout (CURRENT, MODE, HEIGHT, TIME, BEST, CARDS, then "NEW BEST.
   RECORDED." or "LOGGED.") and lists missed cards under "SLIPPED UNDER:"
-  (unreleased: `> prompt`, `= answer` with `BOX n/5`, then `E:` where it fits).
+  (0.7.1: `> prompt`, `= answer` with `BOX n/5`, then `E:` where it fits).
 - Built-in examples: *Biology Basics* (txt), *World Capitals* (xml),
-  *spanish.tsv*.
+  *spanish.tsv*. Since 0.7.1: also `algebra.txt`, `sistema_solar.txt` (Spanish)
+  and `elements.txt`.
 
 ## Saves (`src/save.rs`)
 
@@ -181,14 +190,24 @@ The clock pauses while the quiz is open. Bests are saved per deck, per mode.
   in the Log. Filed by `Save::log_run` in `finish_run`.
 - A save the game can't read is copied to `thorn_save_unreadable` (lineup:
   `thorn_lineup_unreadable`) before anything is written.
+  Since 0.7.1: if that copy fails, the key is locked for the session
+  (`Store` in `src/main.rs`) and nothing overwrites it.
+- **Backup (0.7.1):** Settings has Export and Import. `Save::import`
+  merges: the higher box and better record win, nothing is lowered or removed,
+  settings stay the device's own.
+- `seen_spires` (0.7.1) is saved, so a new spire tolls in any session.
+- A deck too big to store is refused (`Save::add_deck`), and the save is kept.
 
 ## Tutorial (`src/tutorial.rs`)
 
 One fixed room. The steps are Move → DoubleJump → EnergyDrain → StudyRefill →
 Checkpoint → Complete. It uses the real physics, Energy, and quiz panel, with
 its own small deck ("THORN Introduction"), and never touches the player's
-saves. You can replay it from Settings. Unreleased: it is drawn with the
-climb's own functions in `game.rs`, and Skip sits right of the Energy gauge.
+saves. You can replay it from Settings. Since 0.7.1: it is drawn with the
+climb's own functions in `game.rs`, and Skip sits right of the Energy gauge. The room
+keeps one size and place in every step. On screens too low for it, it stands
+between the touch pads with the hint above. The platform's far end has one
+safe thorn: it sends her back to the start for free.
 
 ## Character
 
@@ -206,7 +225,7 @@ stages, 0 frozen over to 4 clear. `lineup::portrait_stage(points, k)` gives
 climber `k` one stage per `5 × (k + 1)` study points, so the first is clear at
 20 points and the last at 200. Points can fall when cards are missed, so a
 portrait can frost over again. Cosmetic only. Opened from the title menu,
-bell 6 (v0.7.0 also: the hub bar, gone on `main`). Unreleased: each climber is a card with one line of
+bell 6 (v0.7.0 also: the hub bar, gone since 0.7.1). Since 0.7.1: each climber is a card with one line of
 `lineup::FIELD_RECORDS` beside the portrait; `field_record(points, k)` thaws
 its letters by the same stage. One column on phones, two from 640 px.
 
@@ -219,7 +238,7 @@ and foundation loadout. Unit levels and unlocked slots come from **study
 points** = Σ(Leitner box − 1) over all decks (level bonus = points/3, slot
 bonus = points/10). **No game mode uses the team yet.**
 
-## Hub controls (Modes screen, on `main`; v0.7.0 still has a bottom button bar)
+## Hub controls (Modes screen; the bottom button bar is gone since 0.7.1)
 
 | Input | Effect |
 |---|---|

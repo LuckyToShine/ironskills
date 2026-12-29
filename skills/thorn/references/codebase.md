@@ -1,6 +1,6 @@
 # Codebase
 
-There is one Cargo crate, `thorn`. The last release is v0.7.0, which
+There is one Cargo crate, `thorn`. The last release is v0.7.1, which
 this file describes. Rust 2021, macroquad
 =0.4.16, quick-xml =0.42.0, nanoserde =0.2.1. Release builds use
 `opt-level = "s"` with LTO; the wasm is shrunk with `wasm-opt -Oz`.
@@ -46,8 +46,10 @@ nix run                                   # desktop build (flake)
 On NixOS, cargo only works inside `nix-shell`; `build.sh` enters it by itself.
 
 CI (`.github/workflows/`) runs `cargo test`, clippy and the wasm build with
-its import check on every push and pull request. Clippy warnings show in the
-log but don't fail the run.
+its import check on every push and pull request. It also runs
+`cargo fmt --check`, `examples/check_deck.rs` on the example decks and
+`node --test web/web.test.mjs`. Any clippy warning fails the run. CI uses
+the latest stable Rust, so it can flag lints a local toolchain does not know.
 
 ## Hub drawing contract (`src/hub_art.rs` ↔ `src/screens.rs`)
 
@@ -157,7 +159,8 @@ The file is `src/hub_art.rs`, but `art.rs` declares `#[path = "hub_art.rs"] pub 
   portal `|player_x − 0.50| ≤ 0.055`, wall (`Screen::Records`) `0.59 < player_x ≤
   330/480`, CRT (`Screen::Log`) beyond. Click rects: portal (210,92,60,60),
   altar (138,184,40,32), wall (296,172,34,40), CRT (330,172,38,40). The CRT
-  ticker (`App::crt_ticker`) draws one green line at (349,182).
+  ticker (`App::crt_ticker`) draws one green line placed by
+  `crt_text_at` (left end at hub x 334, baseline 174, above any chip).
   Prompt anchors: (158,184), (240,172), (312,166) wall, (349,166) CRT.
   On `main` all of this lives in `Station::{near, at, anchor, screen}`, and
   `station_chips` lays out the prompt chips (44 px targets with touch, never
@@ -305,15 +308,17 @@ startup and wrapped as WAV. `Sfx` has Jump, DoubleJump, Land, Hit,
 Checkpoint, Correct, Wrong, Click, EnergyEmpty, Hover, Chime1 to 5, Rig(0..11)
 (one pitch per rigging bell), PortalWarp, Record (5-chime phrase, rung by `App::go` on the first hub
 entry after a new best via `record_pending`) and Toll (low bell when the
-spire count rose since the last hub visit, `seen_spires`, in memory only;
+spire count rose since the last hub visit, `seen_spires`, in the save;
 also on a Summit top, in the Weave when the arrow hits the bell, and when
 every page is thawed). Music (`assets/music/rose.*`) plays dry on
 the title, the hub and in a run; sub-screens and the pause menu muffle it (web: crossfade to `rose_lowpass.mp3`; desktop: only `rose.ogg`, quieter,
 since quad-snd keeps each sound decoded as f32 stereo, 74 MiB per copy).
 `Hum` (hub only) is a synthesized 8 s loop with wind in it, one semitone
 lower per spire (`hum_root(spires)`). The intro and the descent stop the
-music. The Dive and the Weave are meant to be silent too (Lore §8A), but
-`App::frame` has no arm for them, so they get the muffled music.
+music, and so do the Dive and the Weave (`music_muffled` in `src/main.rs`).
+On the web the two MP3s are files in `music/` beside the page, downloaded from
+the first frame on; without them the game plays silent. `publish.sh`, `sw.js`
+and `bridge.js` name them too. Native builds have `rose.ogg` built in.
 `assets/music/RestYouSingingGiant.mp3` (the singer's song, Lore §8A) plays
 only in the introduction, on web only: `web/bridge.js` streams it from an
 `<audio>` element (`thorn_song_play` / `thorn_song_stop`), through a Web
@@ -391,10 +396,10 @@ quad-snd would decode it to about 185 MiB.
   `tower_art::tests::horned_rime_face_is_the_same_face_with_slate_horns`,
   `roster_portraits_are_ten_people_sharpening`;
   `lineup::tests::portraits_sharpen_with_study_later_climbers_later`
-- Unreleased hub: `screens::tests::a_jump_under_the_rift_lifts_her_into_it`,
+- 0.7.1, hub: `screens::tests::a_jump_under_the_rift_lifts_her_into_it`,
   `a_jump_elsewhere_only_hops`, `stations_answer_to_reach_and_clicks`,
   `hub_controls_clear_the_header_pads_and_water`.
-- Unreleased polish: `lineup::tests::field_records_*`,
+- 0.7.1, polish: `lineup::tests::field_records_*`,
   `quiz::tests::mastery_is_full_only_when_every_card_is_in_the_top_box`,
   `save::tests::mastery_ignores_cards_no_longer_in_the_deck`,
   `controls::tests::pads_and_zones_stay_on_screen_and_apart`,
