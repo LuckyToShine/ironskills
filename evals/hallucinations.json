@@ -1,0 +1,29 @@
+{
+  "skill": "hallucinations",
+  "cases": [
+    {"id":1,"prompt":"Add the HUD cut-in from hallucinations to my HyperFrames video, with close-ups on the hand and the visor.","should_trigger":true},
+    {"id":2,"prompt":"Why does ChatGPT hallucinate sources, and how do I stop it?","should_trigger":false},
+    {"id":3,"prompt":"Make my 3D model burn away with the flame dissolve at the end of the film.","should_trigger":true},
+    {"id":4,"prompt":"Put an ink bloom transition between scene 1 and scene 2 of my HyperFrames film.","should_trigger":false},
+    {"id":5,"prompt":"Quiero que mi personaje salga de la portada del álbum como en el cover stage de Hallucinations.","should_trigger":true},
+    {"id":6,"prompt":"Cut these clips to the beat of this song and add impact frames.","should_trigger":false},
+    {"id":7,"prompt":"My hallucinations render is black in the studio but the preview of the demo works, what did I miss?","should_trigger":true},
+    {"id":8,"prompt":"Hazme un cubo que gire en Three.js para mi página web.","should_trigger":false},
+    {"id":9,"prompt":"Write a score with three shots: a swiss plate, a tear into the second outfit, then a blueprint.","should_trigger":true},
+    {"id":10,"prompt":"Render my HyperFrames film in 1080p now.","should_trigger":false},
+    {"id":11,"prompt":"How do I write pose(t) and the anchors for my GLB so the silhouette rays effect works with it?","should_trigger":true},
+    {"id":12,"prompt":"Design a Swiss style poster for my school fair.","should_trigger":false},
+    {"id":13,"prompt":"La palabra AÑO sale como A?O en el halftone type, ¿cómo lo arreglo?","should_trigger":true},
+    {"id":14,"prompt":"Reveal the title out of halftone dots with halftone-block-reveal.","should_trigger":false},
+    {"id":15,"prompt":"Use nova panic for the transformation and make the word FAULT fill the drum.","should_trigger":true},
+    {"id":16,"prompt":"Check this essay for AI hallucinations and wrong citations.","should_trigger":false},
+    {"id":17,"prompt":"The frames of my blueprint stage echoes change every time I render, find out why.","should_trigger":true},
+    {"id":18,"prompt":"Design a 480x270 pixel art HUD for my game.","should_trigger":false},
+    {"id":19,"prompt":"Add a new cover called aurora to cover-stage.js in the hallucinations repo and keep the audit clean.","should_trigger":true},
+    {"id":20,"prompt":"Build a music player with album covers in React.","should_trigger":false},
+    {"id":21,"prompt":"Ponle la marca de agua de puntos de hallucinations con mi usuario a este video.","should_trigger":true},
+    {"id":22,"prompt":"¿Por qué tengo alucinaciones cuando me estoy quedando dormido?","should_trigger":false},
+    {"id":23,"prompt":"snapAt seems to do nothing on my shot, I set it to 30 because I want it half a second after the cut","should_trigger":true},
+    {"id":24,"prompt":"Write a GLSL fire shader for my Godot game.","should_trigger":false}
+  ]
+}
