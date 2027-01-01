@@ -1,0 +1,28 @@
+{
+  "skill": "yeti-apps",
+  "cases": [
+    {"id":1,"prompt":"yetiwelcome opens in English on a lab PC, it should start in Spanish","should_trigger":true},
+    {"id":2,"prompt":"Change the hero text on the Yeti Linux website.","should_trigger":false},
+    {"id":3,"prompt":"Add a button to yetiwelcome that opens the class software list.","should_trigger":true},
+    {"id":4,"prompt":"Create an ISO of Yeti Linux with Calamares.","should_trigger":false},
+    {"id":5,"prompt":"nix-build fails on yetinanny after I added a new source file","should_trigger":true},
+    {"id":6,"prompt":"How do I use mintstick on Linux Mint?","should_trigger":false},
+    {"id":7,"prompt":"Agrega la traducción que falta en yetireport y vuelve a compilarlo.","should_trigger":true},
+    {"id":8,"prompt":"Write a Slint calculator app in Rust.","should_trigger":false},
+    {"id":9,"prompt":"yetistick doesn't ask for the admin password when I run it from ./result/bin","should_trigger":true},
+    {"id":10,"prompt":"Block social media on my home router.","should_trigger":false},
+    {"id":11,"prompt":"Port the latest mintstick fix to yetistick.","should_trigger":true},
+    {"id":12,"prompt":"Draw Yeti in pixel art for THORN.","should_trigger":false},
+    {"id":13,"prompt":"Why does yetinanny refuse to work in my flake?","should_trigger":true},
+    {"id":14,"prompt":"Haz un plan de marketing para Yeti Linux.","should_trigger":false},
+    {"id":15,"prompt":"Los alumnos pierden sus aplicaciones web de yetiwebapps al apagar, ¿es un error?","should_trigger":true},
+    {"id":16,"prompt":"nixos-rebuild switch fails with an infinite recursion in home.nix","should_trigger":false},
+    {"id":17,"prompt":"Bump yetinanny to 2.1.0","should_trigger":true},
+    {"id":18,"prompt":"Translate this .po file for my WordPress plugin to French.","should_trigger":false},
+    {"id":19,"prompt":"Make yetinanny reject domains with an underscore and add a test.","should_trigger":true},
+    {"id":20,"prompt":"Format my USB stick as FAT32 from the terminal.","should_trigger":false},
+    {"id":21,"prompt":"yetireport can't find gdb on a clean Yeti Linux install","should_trigger":true},
+    {"id":22,"prompt":"Package a Python GTK app for Debian.","should_trigger":false},
+    {"id":23,"prompt":"Install the five Yeti tools in configuration.nix.","should_trigger":true}
+  ]
+}

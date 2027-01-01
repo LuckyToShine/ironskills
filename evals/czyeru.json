@@ -1,0 +1,28 @@
+{
+  "skill": "czyeru",
+  "cases": [
+    {"id":1,"prompt":"Add a czyeru patch that hides the shop tab in TikTok.","should_trigger":true},
+    {"id":2,"prompt":"How do I install Morphe on my phone?","should_trigger":false},
+    {"id":3,"prompt":"The czyeru build failed with plugin app.morphe.patches not found. What do I do?","should_trigger":true},
+    {"id":4,"prompt":"Patch this YouTube APK with ReVanced for me.","should_trigger":false},
+    {"id":5,"prompt":"Port the TikTok patches to the next version and tell me which fingerprints break.","should_trigger":true},
+    {"id":6,"prompt":"Write an Android app in Kotlin that tracks habits.","should_trigger":false},
+    {"id":7,"prompt":"Agrega soporte para la nueva versión de Simple Time Tracker en czyeru.","should_trigger":true},
+    {"id":8,"prompt":"Set up semantic-release in my npm package.","should_trigger":false},
+    {"id":9,"prompt":"Why didn't my push to dev publish a pre-release? The commit was chore: update icons","should_trigger":true},
+    {"id":10,"prompt":"Decompile this APK and tell me what it sends to its server.","should_trigger":false},
+    {"id":11,"prompt":"Write the fingerprint for the Tasks.org upgrade banner in 15.14.1","should_trigger":true},
+    {"id":12,"prompt":"Fix the Gradle build of my school Android project.","should_trigger":false},
+    {"id":13,"prompt":"Is the dev to main PR in czyeru ready to merge?","should_trigger":true},
+    {"id":14,"prompt":"Descarga este video de TikTok sin marca de agua.","should_trigger":false},
+    {"id":15,"prompt":"¿Cómo compilo el .mpp de czyeru en mi PC?","should_trigger":true},
+    {"id":16,"prompt":"Write a TikTok caption for my new video.","should_trigger":false},
+    {"id":17,"prompt":"Hide what's new throws a PatchException on the new Tasks.org build, fix it","should_trigger":true},
+    {"id":18,"prompt":"Create a patch file from my last two git commits.","should_trigger":false},
+    {"id":19,"prompt":"PATCHES.md shows the wrong description for Accent color, where do I change it?","should_trigger":true},
+    {"id":20,"prompt":"What does R8 do to class names?","should_trigger":false},
+    {"id":21,"prompt":"Add a new app folder for Loop Habit Tracker patches with its own Compatibility.","should_trigger":true},
+    {"id":22,"prompt":"Review the ReVanced patches repo for unused fingerprints.","should_trigger":false},
+    {"id":23,"prompt":"My patch in czyeru makes TikTok crash with a stack overflow, I think it hooks our own extension","should_trigger":true}
+  ]
+}

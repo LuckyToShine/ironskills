@@ -1,0 +1,28 @@
+{
+  "skill": "takt",
+  "cases": [
+    {"id":1,"prompt":"Run takt on ~/clips with song.wav and put the project in ~/edit","should_trigger":true},
+    {"id":2,"prompt":"Render the final 4K version of ~/edit at full quality.","should_trigger":false},
+    {"id":3,"prompt":"Cut this folder of clips to the beat of my song and make it a HyperFrames project.","should_trigger":true},
+    {"id":4,"prompt":"Normalize this podcast to -16 LUFS.","should_trigger":false},
+    {"id":5,"prompt":"What BPM is this track, and can I get the beats as JSON for a HyperFrames edit?","should_trigger":true},
+    {"id":6,"prompt":"Cut my clips to the beat in Premiere Pro.","should_trigger":false},
+    {"id":7,"prompt":"Quiero cortar mis clips al ritmo de esta canción en HyperFrames, con impact frames en los golpes fuertes.","should_trigger":true},
+    {"id":8,"prompt":"How do I add a subtitle track to a HyperFrames composition?","should_trigger":false},
+    {"id":9,"prompt":"takt says 87 BPM but the song is clearly 174","should_trigger":true},
+    {"id":10,"prompt":"Is this clip constant frame rate?","should_trigger":false},
+    {"id":11,"prompt":"My takt project renders black, what did I miss?","should_trigger":true},
+    {"id":12,"prompt":"Write a drum pattern at 174 BPM in LMMS.","should_trigger":false},
+    {"id":13,"prompt":"Check this HyperFrames project before I copy it to my exFAT USB, some file names have colons.","should_trigger":true},
+    {"id":14,"prompt":"Format my USB drive as exFAT.","should_trigger":false},
+    {"id":15,"prompt":"Pack ~/edit onto /run/media/usb with takt and verify the copies.","should_trigger":true},
+    {"id":16,"prompt":"Dame una playlist para estudiar con canciones de 120 BPM.","should_trigger":false},
+    {"id":17,"prompt":"Preflight reports media_not_baked on six shots. Fix it.","should_trigger":true},
+    {"id":18,"prompt":"Add an ink transition between these two HyperFrames scenes.","should_trigger":false},
+    {"id":19,"prompt":"Add a --beats-per-bar check to takt's analyzer and update the tests.","should_trigger":true},
+    {"id":20,"prompt":"Separate the vocals from this song.","should_trigger":false},
+    {"id":21,"prompt":"¿Por qué scaffold me dice que la música no es la que analicé?","should_trigger":true},
+    {"id":22,"prompt":"Trim the first 10 seconds of video.mp4 with ffmpeg.","should_trigger":false},
+    {"id":23,"prompt":"I want black and white impact frames on the 12 hardest hits of this song, one cut every 2 beats","should_trigger":true}
+  ]
+}
